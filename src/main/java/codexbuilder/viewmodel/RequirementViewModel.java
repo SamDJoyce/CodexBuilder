@@ -41,6 +41,7 @@ public class RequirementViewModel {
 					new SimpleObjectProperty<>();
 	private final ObjectProperty<ModelDescription>    model = 
 					new SimpleObjectProperty<>();
+	
 	private final ObjectProperty<UnitType> 			  requiredType = 
 					new SimpleObjectProperty<>();
 	
@@ -234,7 +235,7 @@ public class RequirementViewModel {
 		type.set(null);
 	}
 	
-	// Getters
+	// Property Getters
 	
 	public ObservableList<AbstractRequirement> getRequirements(){
 		return requirements;
