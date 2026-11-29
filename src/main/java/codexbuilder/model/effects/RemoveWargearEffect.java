@@ -6,6 +6,9 @@ import codexbuilder.model.WargearDescription;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 @DiscriminatorValue("remove_wargear")
@@ -16,7 +19,8 @@ public class RemoveWargearEffect extends AbstractEffect{
 	@Column(nullable = false)
 	private String name;
 	
-	@Column
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "remove_id")
 	private WargearDescription remove;
 	
 	// Constructor

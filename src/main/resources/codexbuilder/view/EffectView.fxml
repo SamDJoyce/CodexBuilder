@@ -1,1 +1,319 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox
+    id="effect-pane"
+    prefHeight="500.0"
+    prefWidth="760.0"
+    spacing="12.0"
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="codexbuilder.controller.EffectController">
+
+    <padding>
+        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
+    </padding>
+
+    <SplitPane dividerPositions="0.3" VBox.vgrow="ALWAYS">
+        <items>
+
+            <!-- Existing Effects -->
+            <VBox minWidth="160.0" prefWidth="200.0" spacing="8.0">
+                <Label
+                    id="existing-effects-label"
+                    style="-fx-font-weight: bold;"
+                    text="Existing Effects"/>
+
+                <ListView
+                    id="existing-effects-listview"
+                    fx:id="existingEffectsListView"
+                    VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <!-- Effect Details -->
+            <VBox minWidth="300.0" spacing="12.0">
+                <Label
+                    id="effect-title-label"
+                    style="-fx-font-size: 16px; -fx-font-weight: bold;"
+                    text="Effect Details"/>
+
+                <Separator/>
+
+                <!-- Common Effect Properties -->
+                <VBox spacing="8.0">
+
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <Label minWidth="120.0" text="Name"/>
+                        <TextField
+                            id="effect-name-field"
+                            fx:id="effectNameField"
+                            promptText="Enter effect name"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <Label minWidth="120.0" text="Effect Type"/>
+                        <ComboBox
+                            id="effect-type-combobox"
+                            fx:id="effectTypeComboBox"
+                            maxWidth="Infinity"
+                            promptText="Select an effect type"
+                            onAction="#handleEffectTypeChanged"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                </VBox>
+
+                <Separator/>
+
+                <Label
+                    style="-fx-font-weight: bold;"
+                    text="Effect Parameters"/>
+
+                <!-- The controller displays rows relevant to the selected Effect type. -->
+                <VBox spacing="10.0">
+
+                    <!-- AddGearToSquad: WargearDescription gear -->
+                    <HBox
+                        fx:id="gearRow"
+                        alignment="CENTER_LEFT"
+                        spacing="12.0"
+                        visible="false"
+                        managed="false">
+
+                        <Label minWidth="120.0" text="Gear"/>
+
+                        <ComboBox
+                            id="effect-gear-combobox"
+                            fx:id="gearComboBox"
+                            maxWidth="Infinity"
+                            promptText="Select gear"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <!-- AddGearToSquad: int pointsPerModel -->
+                    <HBox
+                        fx:id="pointsPerModelRow"
+                        alignment="CENTER_LEFT"
+                        spacing="12.0"
+                        visible="false"
+                        managed="false">
+
+                        <Label minWidth="120.0" text="Points per Model"/>
+
+                        <TextField
+                            id="effect-points-per-model-field"
+                            fx:id="pointsPerModelField"
+                            promptText="Enter points per model"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <!-- AddModel: ModelDescription model -->
+                    <HBox
+                        fx:id="modelRow"
+                        alignment="CENTER_LEFT"
+                        spacing="12.0"
+                        visible="false"
+                        managed="false">
+
+                        <Label minWidth="120.0" text="Model"/>
+
+                        <ComboBox
+                            id="effect-model-combobox"
+                            fx:id="modelComboBox"
+                            maxWidth="Infinity"
+                            promptText="Select a model"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <!-- AddModelType: UnitType unitType -->
+                    <HBox
+                        fx:id="unitTypeRow"
+                        alignment="CENTER_LEFT"
+                        spacing="12.0"
+                        visible="false"
+                        managed="false">
+
+                        <Label minWidth="120.0" text="Unit Type"/>
+
+                        <ComboBox
+                            id="effect-unit-type-combobox"
+                            fx:id="unitTypeComboBox"
+                            maxWidth="Infinity"
+                            promptText="Select a unit type"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <!-- ChangeModelName: String newName -->
+                    <HBox
+                        fx:id="newNameRow"
+                        alignment="CENTER_LEFT"
+                        spacing="12.0"
+                        visible="false"
+                        managed="false">
+
+                        <Label minWidth="120.0" text="New Name"/>
+
+                        <TextField
+                            id="effect-new-name-field"
+                            fx:id="newNameField"
+                            promptText="Enter new model name"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <!-- ModifyStat: String stat -->
+                    <HBox
+                        fx:id="statRow"
+                        alignment="CENTER_LEFT"
+                        spacing="12.0"
+                        visible="false"
+                        managed="false">
+
+                        <Label minWidth="120.0" text="Stat"/>
+
+                        <TextField
+                            id="effect-stat-field"
+                            fx:id="statField"
+                            promptText="Enter stat"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <!-- ModifyStat: int modifier -->
+                    <HBox
+                        fx:id="modifierRow"
+                        alignment="CENTER_LEFT"
+                        spacing="12.0"
+                        visible="false"
+                        managed="false">
+
+                        <Label minWidth="120.0" text="Modifier"/>
+
+                        <TextField
+                            id="effect-modifier-field"
+                            fx:id="modifierField"
+                            promptText="Enter modifier"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <!-- RemoveWargear / ReplaceWargear: WargearDescription remove -->
+                    <HBox
+                        fx:id="removeRow"
+                        alignment="CENTER_LEFT"
+                        spacing="12.0"
+                        visible="false"
+                        managed="false">
+
+                        <Label minWidth="120.0" text="Remove Gear"/>
+
+                        <ComboBox
+                            id="effect-remove-combobox"
+                            fx:id="removeComboBox"
+                            maxWidth="Infinity"
+                            promptText="Select gear to remove"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <!-- ReplaceWargear: WargearDescription add -->
+                    <HBox
+                        fx:id="addRow"
+                        alignment="CENTER_LEFT"
+                        spacing="12.0"
+                        visible="false"
+                        managed="false">
+
+                        <Label minWidth="120.0" text="Add Gear"/>
+
+                        <ComboBox
+                            id="effect-add-combobox"
+                            fx:id="addComboBox"
+                            maxWidth="Infinity"
+                            promptText="Select gear to add"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <!-- ReplaceModel: ModelDescription newModel -->
+                    <HBox
+                        fx:id="newModelRow"
+                        alignment="CENTER_LEFT"
+                        spacing="12.0"
+                        visible="false"
+                        managed="false">
+
+                        <Label minWidth="120.0" text="New Model"/>
+
+                        <ComboBox
+                            id="effect-new-model-combobox"
+                            fx:id="newModelComboBox"
+                            maxWidth="Infinity"
+                            promptText="Select replacement model"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <!-- ReplaceModel: ModelDescription oldModel -->
+                    <HBox
+                        fx:id="oldModelRow"
+                        alignment="CENTER_LEFT"
+                        spacing="12.0"
+                        visible="false"
+                        managed="false">
+
+                        <Label minWidth="120.0" text="Old Model"/>
+
+                        <ComboBox
+                            id="effect-old-model-combobox"
+                            fx:id="oldModelComboBox"
+                            maxWidth="Infinity"
+                            promptText="Select model to replace"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- Validation Feedback -->
+                <Label
+                    id="effect-error-label"
+                    fx:id="errorLabel"
+                    textFill="FIREBRICK"
+                    wrapText="true"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <!-- Actions -->
+                <HBox spacing="8.0">
+
+                    <Button
+                        id="new-effect-button"
+                        fx:id="newEffectButton"
+                        onAction="#handleNew"
+                        text="New"/>
+
+                    <Button
+                        id="save-effect-button"
+                        fx:id="saveEffectButton"
+                        defaultButton="true"
+                        onAction="#handleSave"
+                        text="Save Effect"/>
+
+                    <Button
+                        id="delete-effect-button"
+                        fx:id="deleteEffectButton"
+                        onAction="#handleDelete"
+                        text="Delete"/>
+
+                </HBox>
+
+            </VBox>
+        </items>
+    </SplitPane>
+</VBox>

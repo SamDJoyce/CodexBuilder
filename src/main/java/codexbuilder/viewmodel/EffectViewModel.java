@@ -111,7 +111,7 @@ public class EffectViewModel {
 			case "add_model":
 			case "add_model_type":
 			case "add_wargear":
-			case "change_mdoel_name":
+			case "change_model_name":
 			case "modify_stat":
 			case "remove_wargear":
 			case "replace_model":
@@ -122,7 +122,7 @@ public class EffectViewModel {
 						"Unsupported Effect type: " + type
 						);
 		}
-		AbstractEffect newEffect = EffectFactory.create(type);
+		AbstractEffect newEffect = EffectFactory.create(type.toLowerCase());
 		selectEffect(newEffect);
 	}
 	
@@ -183,6 +183,9 @@ public class EffectViewModel {
 		);
 		// Set selection to null
 		selectEffect(null);
+		
+		// Clear the validation message
+		validationMessage.set("");
 	}
 	
 	/**

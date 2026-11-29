@@ -70,7 +70,10 @@
 	            <!-- Effects Tab -->
 	            <Tab text="Effects">
 	            	<content>
-	            	
+	            		<fx:include
+	            			fx:id="effectView"
+	            			source="EffectView.fxml"
+	            		/>
 	            	</content>
             </Tab>
      	 </tabs>

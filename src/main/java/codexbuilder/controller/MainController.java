@@ -6,9 +6,11 @@ import java.util.Collections;
 import org.hibernate.SessionFactory;
 
 import codexbuilder.config.HibernateUtil;
+import codexbuilder.repository.EffectRepository;
 import codexbuilder.repository.RequirementRepository;
 import codexbuilder.repository.StatLineRepository;
 import codexbuilder.repository.WargearRepository;
+import codexbuilder.viewmodel.EffectViewModel;
 import codexbuilder.viewmodel.RequirementViewModel;
 import codexbuilder.viewmodel.StatLineViewModel;
 import codexbuilder.viewmodel.WargearViewModel;
@@ -30,20 +32,23 @@ public class MainController {
 //    private OptionController optionViewController;
     @FXML
     private RequirementController requirementViewController;
-//    @FXML
-//    private EffectController effectViewController;
+    @FXML
+    private EffectController effectViewController;
     
 
-    
     private SessionFactory sessionFactory;
     
+    // Repositories
     private WargearRepository     	wargearRepository;
     private StatLineRepository 	  	statRepository;
     private RequirementRepository 	reqRepository;
+    private EffectRepository		effectRepository;
     
+    // ViewModels
     private WargearViewModel 	 	wargearViewModel;
     private StatLineViewModel 	 	statViewModel;
     private RequirementViewModel	reqViewModel;
+    private EffectViewModel			effectViewModel;
     
     /**
      * Initializes the main application view and its tab views.
@@ -54,11 +59,12 @@ public class MainController {
        initializeWargear();
        initializeStatLines();
        initializeRequirements();
+       initializeEffects();
        //initializeModels();
        //initializeUnits();
        //initializeGroups();
        //initializeOptions();
-       //initializeEffects();
+       
     }
     
     /**
@@ -109,6 +115,22 @@ public class MainController {
     }
     
     /**
+     * Sets up and connects the Effects repository and view model
+     */
+    private void initializeEffects() {
+    	effectRepository = new EffectRepository(sessionFactory);
+    	
+    	effectViewModel = new EffectViewModel(effectRepository);
+    	
+    	effectViewController.setViewModel(effectViewModel);
+    	
+    	effectViewController.setReferenceData(
+    			wargearViewModel.getWargearItems(),
+    			Collections.emptyList()
+    	);
+;    }
+    
+    /**
      * Sets up and connects the model repository and view model
      */
     private void initializeModels() {
@@ -136,10 +158,5 @@ public class MainController {
     	// TODO
     }
 
-    /**
-     * Sets up and connects the Effects repository and view model
-     */
-    private void initializeEffects() {
-    	// TODO
-    }
+
 }

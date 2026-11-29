@@ -6,6 +6,7 @@ import codexbuilder.model.WargearDescription;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Transient;
 
 @Entity
 @DiscriminatorValue("replace_model")
@@ -16,10 +17,10 @@ public class ReplaceModelEffect extends AbstractEffect{
 	@Column(nullable = false)
 	private String name;
 	
-	@Column
+	@Transient
 	private ModelDescription newModel;
 	
-	@Column
+	@Transient
 	private ModelDescription oldModel;
 	
 	// Constructor
