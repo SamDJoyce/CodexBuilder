@@ -1,8 +1,18 @@
 
 package codexbuilder.viewmodel;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import java.util.List;
 
@@ -12,17 +22,17 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import codexbuilder.dao.EffectDAO;
 import codexbuilder.model.ModelDescription;
 import codexbuilder.model.UnitType;
 import codexbuilder.model.WargearDescription;
 import codexbuilder.model.effects.AbstractEffect;
-import codexbuilder.repository.EffectRepository;
 
 @ExtendWith(MockitoExtension.class)
 class EffectViewModelTest {
 
     @Mock
-    private EffectRepository effectRepo;
+    private EffectDAO effectRepo;
 
     private EffectViewModel viewModel;
 

@@ -1,9 +1,21 @@
 
 package codexbuilder.viewmodel;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,21 +23,21 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import codexbuilder.dao.StatLineDAO;
 import codexbuilder.model.AbstractStatLine;
 import codexbuilder.model.StatLineInfantry;
 import codexbuilder.model.StatLineVehicle;
 import codexbuilder.model.StatLineWalker;
-import codexbuilder.repository.StatLineRepository;
 
 class StatLineViewModelTest {
 
-    private StatLineRepository statLineRepository;
+    private StatLineDAO statLineRepository;
     private StatLineViewModel viewModel;
 
     @BeforeEach
     void setUp() {
 
-        statLineRepository = mock(StatLineRepository.class);
+        statLineRepository = mock(StatLineDAO.class);
 
         when(statLineRepository.findAll())
                 .thenReturn(new ArrayList<>());

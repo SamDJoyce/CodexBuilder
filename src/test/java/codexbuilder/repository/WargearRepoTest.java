@@ -15,6 +15,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import codexbuilder.dao.WargearDAO;
 import codexbuilder.model.WargearDescription;
 import codexbuilder.model.WargearType;
 
@@ -22,7 +23,7 @@ class WargearRepoTest {
 
     private static SessionFactory sessionFactory;
 
-    private WargearRepository repository;
+    private WargearDAO repository;
 
     @BeforeAll
     static void setUpClass() {
@@ -65,7 +66,7 @@ class WargearRepoTest {
 
     @BeforeEach
     void setUp() {
-        repository = new WargearRepository(sessionFactory);
+        repository = new WargearDAO(sessionFactory);
 
         try (var session = sessionFactory.openSession()) {
             var transaction = session.beginTransaction();

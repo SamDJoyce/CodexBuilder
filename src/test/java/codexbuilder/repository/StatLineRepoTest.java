@@ -1,7 +1,11 @@
 
 package codexbuilder.repository;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
@@ -16,6 +20,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import codexbuilder.dao.StatLineDAO;
 import codexbuilder.model.AbstractStatLine;
 import codexbuilder.model.StatLineInfantry;
 import codexbuilder.model.StatLineVehicle;
@@ -26,7 +31,7 @@ class StatLineRepoTest {
     private static StandardServiceRegistry registry;
     private static SessionFactory sessionFactory;
 
-    private StatLineRepository statLineRepository;
+    private StatLineDAO statLineRepository;
 
     @BeforeAll
     static void setUpClass() {
@@ -66,7 +71,7 @@ class StatLineRepoTest {
     @BeforeEach
     void setUp() {
 
-        statLineRepository = new StatLineRepository(sessionFactory);
+        statLineRepository = new StatLineDAO(sessionFactory);
 
         // Ensure each test starts with an empty database.
         try (Session session = sessionFactory.openSession()) {

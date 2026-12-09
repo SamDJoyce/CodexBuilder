@@ -16,18 +16,18 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import codexbuilder.dao.WargearDAO;
 import codexbuilder.model.WargearDescription;
 import codexbuilder.model.WargearType;
-import codexbuilder.repository.WargearRepository;
 
 class WargearViewModelTest {
 
-    private WargearRepository repository;
+    private WargearDAO repository;
     private WargearViewModel viewModel;
 
     @BeforeEach
     void setUp() {
-        repository = mock(WargearRepository.class);
+        repository = mock(WargearDAO.class);
         viewModel = new WargearViewModel(repository);
     }
 

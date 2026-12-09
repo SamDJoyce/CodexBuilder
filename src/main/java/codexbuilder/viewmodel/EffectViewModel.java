@@ -57,8 +57,8 @@ public class EffectViewModel {
 					new SimpleObjectProperty<>();
 	
 	// Constructor
-	public EffectViewModel(EffectRepository effectRepo) {
-		this.effectRepo = effectRepo;
+	public EffectViewModel(EffectRepository effectRepository) {
+		this.effectRepo = effectRepository;
 	}
 	
 	// Methods

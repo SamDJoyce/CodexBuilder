@@ -1,8 +1,18 @@
 
 package codexbuilder.repository;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 import java.util.List;
 
@@ -16,6 +26,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import codexbuilder.dao.RequirementDAO;
 import codexbuilder.model.requirements.AbstractRequirement;
 
 @ExtendWith(MockitoExtension.class)
@@ -30,11 +41,11 @@ class RequirementRepoTest {
     @Mock
     private Transaction transaction;
 
-    private RequirementRepository reqRepo;
+    private RequirementDAO reqRepo;
 
     @BeforeEach
     void setUp() {
-        reqRepo = new RequirementRepository(sessionFactory);
+        reqRepo = new RequirementDAO(sessionFactory);
     }
 
     // --------------------------------------------------

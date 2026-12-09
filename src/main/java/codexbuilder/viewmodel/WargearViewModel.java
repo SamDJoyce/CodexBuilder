@@ -1,16 +1,16 @@
 
 package codexbuilder.viewmodel;
 
+import codexbuilder.dao.WargearDAO;
+import codexbuilder.model.WargearDescription;
+import codexbuilder.model.WargearType;
+import codexbuilder.repository.WargearRepository;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-
-import codexbuilder.model.WargearDescription;
-import codexbuilder.model.WargearType;
-import codexbuilder.repository.WargearRepository;
 
 public class WargearViewModel {
 

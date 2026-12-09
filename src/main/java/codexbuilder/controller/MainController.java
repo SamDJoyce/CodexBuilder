@@ -6,6 +6,10 @@ import java.util.Collections;
 import org.hibernate.SessionFactory;
 
 import codexbuilder.config.HibernateUtil;
+import codexbuilder.dao.EffectDAO;
+import codexbuilder.dao.RequirementDAO;
+import codexbuilder.dao.StatLineDAO;
+import codexbuilder.dao.WargearDAO;
 import codexbuilder.repository.EffectRepository;
 import codexbuilder.repository.RequirementRepository;
 import codexbuilder.repository.StatLineRepository;
@@ -73,7 +77,7 @@ public class MainController {
     private void initializeWargear() {
         // Create the Wargear repository.
         wargearRepository =
-                new WargearRepository(sessionFactory);
+                new WargearDAO(sessionFactory);
         // Create the Wargear ViewModel.
         wargearViewModel =
                 new WargearViewModel(wargearRepository);
@@ -87,7 +91,7 @@ public class MainController {
     private void initializeStatLines() {
     	// Create the StatLine repository
         statRepository =
-            new StatLineRepository(sessionFactory);
+            new StatLineDAO(sessionFactory);
         // Create the StatLine viewmodel
         statViewModel =
             new StatLineViewModel(statRepository);
@@ -101,7 +105,7 @@ public class MainController {
     private void initializeRequirements() {
     	// Create the Requirement repository
         reqRepository =
-                new RequirementRepository(sessionFactory);
+                new RequirementDAO(sessionFactory);
 
         reqViewModel =
                 new RequirementViewModel(reqRepository);
@@ -118,7 +122,7 @@ public class MainController {
      * Sets up and connects the Effects repository and view model
      */
     private void initializeEffects() {
-    	effectRepository = new EffectRepository(sessionFactory);
+    	effectRepository = new EffectDAO(sessionFactory);
     	
     	effectViewModel = new EffectViewModel(effectRepository);
     	
