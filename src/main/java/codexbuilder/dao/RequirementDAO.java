@@ -10,6 +10,9 @@ import org.hibernate.Transaction;
 import codexbuilder.model.requirements.AbstractRequirement;
 import codexbuilder.repository.RequirementRepository;
 
+/**
+ * Implementing class for RequirementRepository interface
+ */
 public class RequirementDAO implements RequirementRepository{
 
     private final SessionFactory sessionFactory;

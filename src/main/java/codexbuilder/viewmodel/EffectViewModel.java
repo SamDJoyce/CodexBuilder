@@ -70,6 +70,11 @@ public class EffectViewModel {
 		effects.setAll(effectRepo.findAll());
 	}
 	
+	/**
+	 * Select the Effect to be worked on
+	 * 
+	 * @param effect the effect to be manipulated
+	 */
 	public void selectEffect(AbstractEffect effect) {
 		selectedEffect.set(effect);
 		
@@ -77,6 +82,7 @@ public class EffectViewModel {
 			clearFields();
 			return;
 		}
+		
 		name.set(effect.getName());
 		type.set(effect.getType());
 		newName.set(effect.getNewName());

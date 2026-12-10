@@ -34,40 +34,50 @@ public abstract class AbstractRequirement {
 	}
 	
 	public abstract String getName();
+	
 	public abstract void   setName(String name);
 	
 	public abstract String getType();
 	
 	public abstract int	 getRate();
+	
 	public abstract void setRate(int rate);
 	
 	public abstract int	 getMaxSelection();
+	
 	public abstract void setMaxSelection(int maxSelection);
 	
 	public abstract int	 getMinimum();
+	
 	public abstract void setMinimum(int minimum);
 	
 	public abstract int	 getMaximum();
+	
 	public abstract void setMaximum(int maximum);
 	
 	public abstract int	 getLimit();
+	
 	public abstract void setLimit(int limit);
 	
 	public abstract WargearDescription	
 						 getBlockingGear();
+	
 	public abstract void setBlockingGear
 					(WargearDescription blockingGear);
 	
 	public abstract WargearDescription	
 						 getRequiredGear();
+	
 	public abstract void setRequiredGear
 					(WargearDescription requiredGear);
 	
 	public abstract ModelDescription
 						 getModel();
+	
 	public abstract void setModel
 					(ModelDescription model);
 	
 	public abstract UnitType getRequiredType();
+	
 	public abstract void setRequiredType(UnitType type);
 }

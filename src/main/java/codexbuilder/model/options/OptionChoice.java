@@ -5,21 +5,64 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+import codexbuilder.model.effects.AbstractEffect;
+import codexbuilder.model.requirements.AbstractRequirement;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Transient;
+
+@Entity
 public class OptionChoice {
 	
 	// Fields
-	private final String 	name;
-	private final int		points;
-	private OptionGroup     parentGroup;
-	private Set<String> requirements;
-	private Set<String> effects;
+	
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id; 
+	
+    @Column
+	private String name;
+	
+    @Column
+	private int	points;
+	
+    //TODO OptionGroups are not implemented yet
+    @Transient
+	private OptionGroup parentGroup;
+	
+	@ManyToMany(fetch = FetchType.LAZY)
+	@JoinTable(
+			name = "option_requirement",
+			joinColumns = { @JoinColumn(name="option_id") },
+			inverseJoinColumns = { @JoinColumn(name="requirement_id") }
+	)
+	private Set<AbstractRequirement> requirements = new HashSet<>();
+	
+	@ManyToMany(fetch = FetchType.LAZY)
+	@JoinTable(
+			name = "option_effect",
+			joinColumns = { @JoinColumn(name="option_id") },
+			inverseJoinColumns = { @JoinColumn(name="effect_id") }
+	)
+	private Set<AbstractEffect> effects = new HashSet<>();
+	
+	// Constructors
+	
+	public OptionChoice() {}
 	
 	public OptionChoice(
 			String name,
 			int points,
-			Set<String> requirements,
-			Set<String> effects
-			) {
+			Set<AbstractRequirement> requirements,
+			Set<AbstractEffect> effects
+	) {
 		this.name = name;
 		this.points = points;
 		this.requirements = new HashSet<>(requirements);
@@ -28,19 +71,38 @@ public class OptionChoice {
 	
 	public OptionChoice(
 			String name,
-			int points) {
+			int points
+	) {
 		this.name = name;
 		this.points = points;
 		this.effects = new HashSet<>();
 		this.requirements = new HashSet<>();
 	}
+	
+	// Getters/Setters
+	
+	public void setId(Long id) {
+		this.id = id;
+	}
+	
+	public Long getId() {
+		return this.id;
+	}
 
+	public void setName(String name) {
+		this.name = name;
+	}
+	
 	public String getName() {
 		return name;
 	}
 
 	public int getPoints() {
 		return points;
+	}
+	
+	public void setPoints(int points) {
+		this.points = points;
 	}
 
 	public OptionGroup getParentGroup() {
@@ -51,20 +113,24 @@ public class OptionChoice {
 		this.parentGroup = parentGroup;
 	}
 
-	public Set<String> getRequirements() {
+	public Set<AbstractRequirement> getRequirements() {
 		return Collections.unmodifiableSet(requirements);
 	}
 	
-	public void setRequirements(Set<String> requirements) {
-		this.requirements = requirements;
+	public void setRequirements(Set<AbstractRequirement> requirements) {
+		this.requirements = requirements == null 
+						  ? new HashSet<>()
+						  : new HashSet<>(requirements)	  ;
 	}
 	
-	public Set<String> getEffects(){
+	public Set<AbstractEffect> getEffects(){
 		return Collections.unmodifiableSet(effects);
 	}
 	
-	public void setEffects(Set<String> effects) {
-		this.effects = effects;
+	public void setEffects(Set<AbstractEffect> effects) {
+		this.effects = effects == null
+					 ? new HashSet<>()
+					 : new HashSet<>(effects);
 	}
 	
 	public String toString() {

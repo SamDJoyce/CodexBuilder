@@ -81,7 +81,9 @@ public class WargearViewModel {
     // Save a new or existing wargear record
     public void saveWargear() {
 
-        if (name.get() == null || name.get().isBlank()) {
+        if (name.get() == null 
+        ||  name.get().isBlank()
+        ) {
             throw new IllegalArgumentException(
                     "Wargear name cannot be empty.");
         }
@@ -116,8 +118,8 @@ public class WargearViewModel {
         for (int i = 0; i < wargearItems.size(); i++) {
 
             if (wargearItems.get(i).getId()
-                    .equals(savedWargear.getId())) {
-
+                    .equals(savedWargear.getId())
+            ) {
                 wargearItems.set(i, savedWargear);
                 updated = true;
                 break;
@@ -131,11 +133,15 @@ public class WargearViewModel {
 
     // Delete the currently selected wargear record
     public void deleteWargear() {
+    	
         WargearDescription wargear = selectedWargear.get();
+        
         if (wargear == null) {
             return;
         }
+        
         repository.delete(wargear);
+        
         wargearItems.removeIf(item ->
                 item.getId().equals(wargear.getId()));
         newWargear();
