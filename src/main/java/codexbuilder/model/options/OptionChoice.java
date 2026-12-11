@@ -1,8 +1,8 @@
+
 package codexbuilder.model.options;
 
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.Objects;
 import java.util.Set;
 
 import codexbuilder.model.effects.AbstractEffect;
@@ -20,145 +20,163 @@ import jakarta.persistence.Transient;
 
 @Entity
 public class OptionChoice {
-	
-	// Fields
-	
+
+    // Fields
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id; 
-	
-    @Column
-	private String name;
-	
-    @Column
-	private int	points;
-	
-    //TODO OptionGroups are not implemented yet
+    private Long id;
+
+    @Column(nullable = false)
+    private String name;
+
+    @Column(nullable = false)
+    private int points;
+
+    // TODO OptionGroups are not implemented yet
     @Transient
-	private OptionGroup parentGroup;
-	
-	@ManyToMany(fetch = FetchType.LAZY)
-	@JoinTable(
-			name = "option_requirement",
-			joinColumns = { @JoinColumn(name="option_id") },
-			inverseJoinColumns = { @JoinColumn(name="requirement_id") }
-	)
-	private Set<AbstractRequirement> requirements = new HashSet<>();
-	
-	@ManyToMany(fetch = FetchType.LAZY)
-	@JoinTable(
-			name = "option_effect",
-			joinColumns = { @JoinColumn(name="option_id") },
-			inverseJoinColumns = { @JoinColumn(name="effect_id") }
-	)
-	private Set<AbstractEffect> effects = new HashSet<>();
-	
-	// Constructors
-	
-	public OptionChoice() {}
-	
-	public OptionChoice(
-			String name,
-			int points,
-			Set<AbstractRequirement> requirements,
-			Set<AbstractEffect> effects
-	) {
-		this.name = name;
-		this.points = points;
-		this.requirements = new HashSet<>(requirements);
-		this.effects = new HashSet<>(effects);
-	}
-	
-	public OptionChoice(
-			String name,
-			int points
-	) {
-		this.name = name;
-		this.points = points;
-		this.effects = new HashSet<>();
-		this.requirements = new HashSet<>();
-	}
-	
-	// Getters/Setters
-	
-	public void setId(Long id) {
-		this.id = id;
-	}
-	
-	public Long getId() {
-		return this.id;
-	}
+    private OptionGroup parentGroup;
 
-	public void setName(String name) {
-		this.name = name;
-	}
-	
-	public String getName() {
-		return name;
-	}
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "option_requirement",
+        joinColumns = @JoinColumn(name = "option_id"),
+        inverseJoinColumns = @JoinColumn(name = "requirement_id")
+    )
+    private Set<AbstractRequirement> requirements = new HashSet<>();
 
-	public int getPoints() {
-		return points;
-	}
-	
-	public void setPoints(int points) {
-		this.points = points;
-	}
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "option_effect",
+        joinColumns = @JoinColumn(name = "option_id"),
+        inverseJoinColumns = @JoinColumn(name = "effect_id")
+    )
+    private Set<AbstractEffect> effects = new HashSet<>();
 
-	public OptionGroup getParentGroup() {
-		return parentGroup;
-	}
+    // Constructors
 
-	public void setParentGroup(OptionGroup parentGroup) {
-		this.parentGroup = parentGroup;
-	}
+    public OptionChoice() {}
 
-	public Set<AbstractRequirement> getRequirements() {
-		return Collections.unmodifiableSet(requirements);
-	}
-	
-	public void setRequirements(Set<AbstractRequirement> requirements) {
-		this.requirements = requirements == null 
-						  ? new HashSet<>()
-						  : new HashSet<>(requirements)	  ;
-	}
-	
-	public Set<AbstractEffect> getEffects(){
-		return Collections.unmodifiableSet(effects);
-	}
-	
-	public void setEffects(Set<AbstractEffect> effects) {
-		this.effects = effects == null
-					 ? new HashSet<>()
-					 : new HashSet<>(effects);
-	}
-	
-	public String toString() {
-		return name;
-	}
-	
-	@Override
-	public boolean equals(Object obj) {
-	    if (this == obj) {
-	        return true;
-	    }
-	    if (!(obj instanceof OptionChoice other)) {
-	        return false;
-	    }
+    public OptionChoice(
+            String name,
+            int points,
+            Set<AbstractRequirement> requirements,
+            Set<AbstractEffect> effects) {
 
-	    return points == other.points
-	            && Objects.equals(name, other.name)
-	            && Objects.equals(requirements, other.requirements)
-	            && Objects.equals(effects, other.effects);
-	}
-	
-	@Override
-	public int hashCode() {
-	    return Objects.hash(name, points, requirements, effects);
-	}
-	
-	public static OptionChoice create(String name, int points) {
-		return new OptionChoice(name, points);
-	}
+        this.name = name;
+        this.points = points;
+        setRequirements(requirements);
+        setEffects(effects);
+    }
 
+    public OptionChoice(String name, int points) {
+        this.name = name;
+        this.points = points;
+    }
+
+    // Getters and Setters
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getPoints() {
+        return points;
+    }
+
+    public void setPoints(int points) {
+        this.points = points;
+    }
+
+    public OptionGroup getParentGroup() {
+        return parentGroup;
+    }
+
+    public void setParentGroup(OptionGroup parentGroup) {
+        this.parentGroup = parentGroup;
+    }
+
+    public Set<AbstractRequirement> getRequirements() {
+        return Collections.unmodifiableSet(requirements);
+    }
+
+    public void setRequirements(Set<AbstractRequirement> requirements) {
+        this.requirements = requirements == null
+                ? new HashSet<>()
+                : new HashSet<>(requirements);
+    }
+
+    public Set<AbstractEffect> getEffects() {
+        return Collections.unmodifiableSet(effects);
+    }
+
+    public void setEffects(Set<AbstractEffect> effects) {
+        this.effects = effects == null
+                ? new HashSet<>()
+                : new HashSet<>(effects);
+    }
+
+    // Collection Management
+
+    public void addRequirement(AbstractRequirement requirement) {
+        if (requirement != null) {
+            requirements.add(requirement);
+        }
+    }
+
+    public void removeRequirement(AbstractRequirement requirement) {
+        requirements.remove(requirement);
+    }
+
+    public void addEffect(AbstractEffect effect) {
+        if (effect != null) {
+            effects.add(effect);
+        }
+    }
+
+    public void removeEffect(AbstractEffect effect) {
+        effects.remove(effect);
+    }
+
+    // Other Methods
+
+    @Override
+    public String toString() {
+        return name;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (!(obj instanceof OptionChoice other)) {
+            return false;
+        }
+
+        // Two transient entities with no ID are not equal.
+        return id != null && id.equals(other.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return OptionChoice.class.hashCode();
+    }
+
+    public static OptionChoice create(String name, int points) {
+        return new OptionChoice(name, points);
+    }
 }

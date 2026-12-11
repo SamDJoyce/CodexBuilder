@@ -35,11 +35,6 @@ public interface OptionRepository {
 	 * @param option	the OptionChoice to be deleted
 	 */
 	void delete(OptionChoice option);
-	
-	/**
-	 * 
-	 * @param option the OptionChoice to be intitialized
-	 */
-	void initializeComponents(OptionChoice option);
+
 
 }
