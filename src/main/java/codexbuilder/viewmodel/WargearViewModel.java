@@ -1,7 +1,6 @@
 
 package codexbuilder.viewmodel;
 
-import codexbuilder.dao.WargearDAO;
 import codexbuilder.model.WargearDescription;
 import codexbuilder.model.WargearType;
 import codexbuilder.repository.WargearRepository;

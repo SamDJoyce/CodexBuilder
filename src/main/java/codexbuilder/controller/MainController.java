@@ -7,14 +7,17 @@ import org.hibernate.SessionFactory;
 
 import codexbuilder.config.HibernateUtil;
 import codexbuilder.dao.EffectDAO;
+import codexbuilder.dao.OptionDAO;
 import codexbuilder.dao.RequirementDAO;
 import codexbuilder.dao.StatLineDAO;
 import codexbuilder.dao.WargearDAO;
 import codexbuilder.repository.EffectRepository;
+import codexbuilder.repository.OptionRepository;
 import codexbuilder.repository.RequirementRepository;
 import codexbuilder.repository.StatLineRepository;
 import codexbuilder.repository.WargearRepository;
 import codexbuilder.viewmodel.EffectViewModel;
+import codexbuilder.viewmodel.OptionViewModel;
 import codexbuilder.viewmodel.RequirementViewModel;
 import codexbuilder.viewmodel.StatLineViewModel;
 import codexbuilder.viewmodel.WargearViewModel;
@@ -32,8 +35,8 @@ public class MainController {
 //    private UnitController unitViewController;
 //    @FXML
 //    private GroupController groupViewController;
-//    @FXML 
-//    private OptionController optionViewController;
+    @FXML 
+    private OptionController optionViewController;
     @FXML
     private RequirementController requirementViewController;
     @FXML
@@ -47,12 +50,14 @@ public class MainController {
     private StatLineRepository 	  	statRepository;
     private RequirementRepository 	reqRepository;
     private EffectRepository		effectRepository;
+    private OptionRepository		optionRepository;
     
     // ViewModels
     private WargearViewModel 	 	wargearViewModel;
     private StatLineViewModel 	 	statViewModel;
     private RequirementViewModel	reqViewModel;
     private EffectViewModel			effectViewModel;
+    private OptionViewModel			optionViewModel;
     
     /**
      * Initializes the main application view and its tab views.
@@ -64,10 +69,11 @@ public class MainController {
        initializeStatLines();
        initializeRequirements();
        initializeEffects();
+       initializeOptions();
        //initializeModels();
        //initializeUnits();
        //initializeGroups();
-       //initializeOptions();
+       
        
     }
     
@@ -126,6 +132,9 @@ public class MainController {
     	
     	effectViewModel = new EffectViewModel(effectRepository);
     	
+    	// Load previously saved Effects from the database
+        effectViewModel.loadEffects();
+    	
     	effectViewController.setViewModel(effectViewModel);
     	
     	effectViewController.setReferenceData(
@@ -158,9 +167,28 @@ public class MainController {
     /**
      * Sets up and connects the Options repository and view model
      */
+    /**
+     * Sets up and connects the Options repository and ViewModel.
+     */
     private void initializeOptions() {
-    	// TODO
-    }
 
+        // Create the Option repository.
+        optionRepository = new OptionDAO(sessionFactory);
+
+        // Create the Option ViewModel.
+        optionViewModel = new OptionViewModel(optionRepository);
+
+        // Load existing OptionChoices.
+        optionViewModel.loadOptions();
+
+        // Connect the ViewModel to the Option controller.
+        optionViewController.setViewModel(optionViewModel);
+
+        // Supply available Requirements and Effects.
+        optionViewController.setReferenceData(
+                reqViewModel.getRequirements(),
+                effectViewModel.getEffects()
+        );
+    }
 
 }

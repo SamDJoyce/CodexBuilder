@@ -36,12 +36,15 @@ public class HibernateUtil {
     private static SessionFactory buildSessionFactory() {
         try {
             return new Configuration()
+            		
             	// Wargear
                 .addAnnotatedClass(WargearDescription.class)
+                
                 // StatLines
                 .addAnnotatedClass(StatLineInfantry.class)
                 .addAnnotatedClass(StatLineVehicle.class)
                 .addAnnotatedClass(StatLineWalker.class)
+                
                 // Requirements
                 .addAnnotatedClass(ArmouryPointsLimitReq.class)
                 .addAnnotatedClass(ArmouryWeaponLimitReq.class)
@@ -53,6 +56,7 @@ public class HibernateUtil {
                 .addAnnotatedClass(MustHaveGearReq.class)
                 .addAnnotatedClass(MustHaveTypeReq.class)
                 .addAnnotatedClass(MustStartWithGearReq.class)
+                
                 // Effects
                 .addAnnotatedClass(AddGearToSquadEffect.class)
                 .addAnnotatedClass(AddModelEffect.class)

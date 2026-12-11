@@ -53,11 +53,14 @@
 	            	</content>
 	            </Tab>
 	            <!-- Options Tab -->
-	            <Tab text="Options">
-	            	<content>
-	            	
-	            	</content>
-	            </Tab>
+				<Tab text="Options">
+				    <content>
+				        <fx:include
+				            fx:id="optionView"
+				            source="OptionView.fxml"
+				        />
+				    </content>
+				</Tab>
 	            <!-- Requirements Tab -->
 	            <Tab text="Requirements">
 	            	<content>

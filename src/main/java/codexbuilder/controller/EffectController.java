@@ -107,8 +107,14 @@ public class EffectController {
                 .selectedItemProperty()
                 .addListener((observable, oldEffect, newEffect) -> {
                     if (viewModel != null) {
-                        viewModel.selectEffect(newEffect);
-                        updateEffectRows();
+                        updatingEffectType = true;
+
+                        try {
+                            viewModel.selectEffect(newEffect);
+                            updateEffectRows();
+                        } finally {
+                            updatingEffectType = false;
+                        }
                     }
                 });
 
