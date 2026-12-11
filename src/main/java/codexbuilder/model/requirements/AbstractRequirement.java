@@ -80,4 +80,23 @@ public abstract class AbstractRequirement {
 	public abstract UnitType getRequiredType();
 	
 	public abstract void setRequiredType(UnitType type);
+	
+	@Override
+	public boolean equals(Object obj) {
+	    if (this == obj) {
+	        return true;
+	    }
+
+	    if (!(obj instanceof AbstractRequirement other)) {
+	        return false;
+	    }
+
+	    // Two transient Requirements with no ID are not equal.
+	    return getId() != null && getId().equals(other.getId());
+	}
+
+	@Override
+	public int hashCode() {
+	    return AbstractRequirement.class.hashCode();
+	}
 }

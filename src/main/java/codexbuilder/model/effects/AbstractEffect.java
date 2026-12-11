@@ -73,4 +73,23 @@ public abstract class AbstractEffect {
 	public abstract WargearDescription getAdd();
 	public abstract void setAdd (WargearDescription add);
 	
+	
+	@Override
+	public boolean equals(Object obj) {
+	    if (this == obj) {
+	        return true;
+	    }
+
+	    if (!(obj instanceof AbstractEffect other)) {
+	        return false;
+	    }
+
+	    // Two transient Effects with no ID are not equal.
+	    return getId() != null && getId().equals(other.getId());
+	}
+
+	@Override
+	public int hashCode() {
+	    return AbstractEffect.class.hashCode();
+	}
 }

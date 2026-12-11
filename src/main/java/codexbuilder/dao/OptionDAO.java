@@ -158,9 +158,11 @@ public class OptionDAO implements OptionRepository {
             return;
         }
 
-        Hibernate.initialize(option.getRequirements());
-        Hibernate.initialize(option.getEffects());
+        // Force initialization of the underlying collections.
+        option.getRequirements().size();
+        option.getEffects().size();
 
+        // Initialize the associated entities.
         option.getRequirements().forEach(Hibernate::initialize);
         option.getEffects().forEach(Hibernate::initialize);
     }
