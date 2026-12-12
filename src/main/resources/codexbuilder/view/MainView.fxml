@@ -43,12 +43,15 @@
 				        />
 				    </content>
 				</Tab>
-	            <!-- Units Tab -->
-	            <Tab text="Units">
-	            	<content>
-	            	
-	            	</content>
-	            </Tab>
+				<!-- Units Tab -->
+				<Tab text="Units">
+				    <content>
+				        <fx:include
+				            fx:id="unitView"
+				            source="UnitView.fxml"
+				        />
+				    </content>
+				</Tab>
 	            <!-- Groups Tab -->
 				<Tab text="Option groups">
 				    <content>

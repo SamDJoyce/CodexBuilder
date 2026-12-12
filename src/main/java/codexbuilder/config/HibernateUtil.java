@@ -77,7 +77,7 @@ public class HibernateUtil {
                 
                 // Models and Units
                 .addAnnotatedClass(ModelDescription.class)
-                //.addAnnotatedClass(UnitDescription.class)
+                .addAnnotatedClass(UnitDescription.class)
                 
                 .buildSessionFactory();
 

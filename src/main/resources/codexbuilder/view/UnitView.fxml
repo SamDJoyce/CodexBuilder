@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<SplitPane dividerPositions="0.28"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="codexbuilder.controller.UnitController">
+
+    <items>
+
+        <!-- Existing Units -->
+        <VBox spacing="8" prefWidth="220">
+
+            <Label text="Existing Units"/>
+
+            <ListView fx:id="existingUnitsListView"
+                      VBox.vgrow="ALWAYS"/>
+
+        </VBox>
+
+        <!-- Unit Details -->
+        <VBox spacing="8" prefWidth="600">
+
+            <Label text="Unit Details"/>
+
+            <Separator/>
+
+            <Label text="Name"/>
+
+            <TextField fx:id="unitNameField"
+                       promptText="Enter unit name"/>
+
+            <HBox spacing="8">
+
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+                    <Label text="Minimum Size"/>
+
+                    <TextField fx:id="minSizeField"
+                               promptText="Minimum models"/>
+
+                </VBox>
+
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+                    <Label text="Maximum Size"/>
+
+                    <TextField fx:id="maxSizeField"
+                               promptText="Maximum models"/>
+
+                </VBox>
+
+            </HBox>
+
+            <Label text="Unit Role"/>
+
+            <ComboBox fx:id="unitRoleComboBox"
+                      maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <Label text="Unit Types (select multiple)"/>
+
+            <ListView fx:id="unitTypesListView"
+                      prefHeight="110"
+                      maxHeight="110"/>
+
+            <Label text="Option Groups (select multiple)"/>
+
+            <ListView fx:id="optionGroupsListView"
+                      prefHeight="110"
+                      maxHeight="110"/>
+
+            <Separator/>
+
+            <!-- Unit Model Composition -->
+            <Label text="Unit Models"/>
+
+            <Label text="Select a Model to add (multiple instances permitted)"/>
+
+            <HBox spacing="8">
+
+                <ComboBox fx:id="availableModelsComboBox"
+                          promptText="Select a Model"
+                          maxWidth="Infinity"
+                          HBox.hgrow="ALWAYS"/>
+
+                <Button text="Add Model"
+                        onAction="#handleAddModel"/>
+
+            </HBox>
+
+            <ListView fx:id="unitModelsListView"
+                      prefHeight="150"
+                      VBox.vgrow="ALWAYS"/>
+
+            <Button text="Remove Selected Model"
+                    onAction="#handleRemoveModel"/>
+
+            <Separator/>
+
+            <Label fx:id="errorLabel"
+                   text=""
+                   wrapText="true"/>
+
+            <HBox spacing="8">
+
+                <Button text="New"
+                        onAction="#handleNew"/>
+
+                <Button text="Save Unit"
+                        onAction="#handleSave"/>
+
+                <Button fx:id="deleteUnitButton"
+                        text="Delete"
+                        onAction="#handleDelete"/>
+
+            </HBox>
+
+        </VBox>
+
+    </items>
+
+</SplitPane>

@@ -12,6 +12,7 @@ import codexbuilder.dao.ModelDAO;
 import codexbuilder.dao.OptionDAO;
 import codexbuilder.dao.RequirementDAO;
 import codexbuilder.dao.StatLineDAO;
+import codexbuilder.dao.UnitDAO;
 import codexbuilder.dao.WargearDAO;
 import codexbuilder.repository.EffectRepository;
 import codexbuilder.repository.GroupRepository;
@@ -19,6 +20,7 @@ import codexbuilder.repository.ModelRepository;
 import codexbuilder.repository.OptionRepository;
 import codexbuilder.repository.RequirementRepository;
 import codexbuilder.repository.StatLineRepository;
+import codexbuilder.repository.UnitRepository;
 import codexbuilder.repository.WargearRepository;
 import codexbuilder.viewmodel.EffectViewModel;
 import codexbuilder.viewmodel.GroupViewModel;
@@ -26,6 +28,7 @@ import codexbuilder.viewmodel.ModelViewModel;
 import codexbuilder.viewmodel.OptionViewModel;
 import codexbuilder.viewmodel.RequirementViewModel;
 import codexbuilder.viewmodel.StatLineViewModel;
+import codexbuilder.viewmodel.UnitViewModel;
 import codexbuilder.viewmodel.WargearViewModel;
 import javafx.fxml.FXML;
 
@@ -45,8 +48,8 @@ public class MainController {
     private EffectController effectViewController;
     @FXML
     private ModelController modelViewController;
-//  @FXML
-//  private UnitController unitViewController;
+    @FXML
+    private UnitController unitViewController;
     
 
     private SessionFactory sessionFactory;
@@ -59,7 +62,7 @@ public class MainController {
     private OptionRepository		optionRepository;
     private GroupRepository 		groupRepository;
     private ModelRepository			modelRepo;
-//    private UnitRepository			unitRepo;
+    private UnitRepository			unitRepo;
     
     // ViewModels
     private WargearViewModel 	 	wargearViewModel;
@@ -69,7 +72,7 @@ public class MainController {
     private OptionViewModel			optionViewModel;
     private GroupViewModel 			groupViewModel;
     private ModelViewModel			modelViewModel;
-//    private UnitViewModel			unitViewModel;
+    private UnitViewModel			unitViewModel;
     
     /**
      * Initializes the main application view and its tab views.
@@ -84,10 +87,7 @@ public class MainController {
        initializeOptions();
        initializeGroups();
        initializeModels();
-       //initializeUnits();
-       
-       
-       
+       initializeUnits();
     } 
     
     /**
@@ -228,7 +228,16 @@ public class MainController {
      * Sets up and connects the Unit repository and view model
      */
     private void initializeUnits() {
-    	// TODO
+
+        unitRepo= new UnitDAO(sessionFactory);
+
+        unitViewModel = new UnitViewModel(
+                unitRepo,
+                modelViewModel.getModels(),
+                groupViewModel.getGroups()
+        );
+
+        unitViewController.setViewModel(unitViewModel);
     }
     
 

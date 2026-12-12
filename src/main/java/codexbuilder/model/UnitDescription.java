@@ -1,3 +1,4 @@
+
 package codexbuilder.model;
 
 import java.util.ArrayList;
@@ -8,145 +9,254 @@ import java.util.Set;
 
 import codexbuilder.model.options.OptionGroup;
 
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OrderColumn;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
+@Entity
+@Table(name = "units")
 public class UnitDescription {
 
-	
-	// Fields
-	private final String   name;
-	private final int      minSize;
-	private final int      maxSize;
-	private final UnitRole role;
-	private Set<UnitType> types;
-	private Set<OptionGroup> options;
-	private List<ModelDescription> models;
-	private ModelDescription modelToAdd;
-	
-	// Constructor
-	
-	public UnitDescription(
-			String name, 
-			int minSize, 
-			int maxSize, 
-			UnitRole role) {
-		this.name = name;
-		this.minSize = minSize;
-		this.maxSize = maxSize;
-		this.role = role;
-		this.types = new HashSet<>();
-		this.options = new HashSet<>();
-		this.models = new ArrayList<>();
-	}
-	
-	public UnitDescription(
-			String name, 
-			int minSize, 
-			int maxSize, 
-			UnitRole role, 
-			Set<UnitType> types,
-			Set<OptionGroup> options,
-			List<ModelDescription> models,
-			ModelDescription modelToAdd) {
-		this.name = name;
-		this.minSize = minSize;
-		this.maxSize = maxSize;
-		this.role = role;
-		this.types = new HashSet<>(types);
-		this.options = new HashSet<>(options);
-		this.models = new ArrayList<>(models);
-		this.modelToAdd = modelToAdd;
-	}
-	
-	public UnitDescription(
-			String name, 
-			int minSize, 
-			int maxSize, 
-			UnitRole role,
-			Set<OptionGroup> options,
-			List<ModelDescription> models,
-			ModelDescription modelToAdd) {
-		this.name = name;
-		this.minSize = minSize;
-		this.maxSize = maxSize;
-		this.role = role;
-		this.options = new HashSet<>(options);
-		this.models = new ArrayList<>(models);
-		this.types = new HashSet<>();
-		this.modelToAdd = modelToAdd;
-	}
+    // Fields
 
-	// Getters and Setters
-	public String getName() {
-		return name;
-	}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	public Set<UnitType> getTypes() {
-		return Collections.unmodifiableSet(this.types);
-	}
-	
-	public Boolean isType(UnitType type) {
-		for (UnitType t: types) {
-			if (t.isType(type)) {
-				return true;
-			}
-		}
-		return false;
-	}
+    @Column(nullable = false)
+    private String name;
 
-	public UnitRole getRole() {
-		return role;
-	}
+    @Column(nullable = false)
+    private int minSize;
 
-	public int getMinSize() {
-		return minSize;
-	}
+    @Column(nullable = false)
+    private int maxSize;
 
-	public int getMaxSize() {
-		return maxSize;
-	}
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private UnitRole role;
 
-	public Set<OptionGroup> getOptions() {
-		return Collections.unmodifiableSet(options);
-	}
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(
+            name = "unit_types",
+            joinColumns = @JoinColumn(name = "unit_id")
+    )
+    @Column(name = "unit_type")
+    @Enumerated(EnumType.STRING)
+    private Set<UnitType> types = new HashSet<>();
 
-	public List<ModelDescription> getModels() {
-		return Collections.unmodifiableList(models);
-	}
-	
-	public Boolean containsModel(ModelDescription model) {
-		return models.contains(model);
-	}
-	
-	public void setModelToAdd(ModelDescription model) {
-		this.modelToAdd = model;
-	}
-	
-	public ModelDescription getModelToAdd () {
-		return this.modelToAdd;
-	}
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "unit_optiongroups",
+            joinColumns = @JoinColumn(name = "unit_id"),
+            inverseJoinColumns = @JoinColumn(name = "group_id")
+    )
+    private Set<OptionGroup> options = new HashSet<>();
 
-	public void setTypes(Set<UnitType> types) {
-		this.types = types;
-	}
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "unit_models",
+            joinColumns = @JoinColumn(name = "unit_id"),
+            inverseJoinColumns = @JoinColumn(name = "model_id")
+    )
+    @OrderColumn(name = "model_order")
+    private List<ModelDescription> models = new ArrayList<>();
 
-	public void setOptions(Set<OptionGroup> options) {
-		this.options = options;
-	}
+    @Transient
+    private ModelDescription modelToAdd;
 
-	public void setModels(List<ModelDescription> models) {
-		this.models = models;
-	}
-	
-	@Override
-	public String toString() {
-		String unit = new String();
-		
-		for (ModelDescription m : models) {
-			unit += m.toString() + "\n";
-		}
-		unit += "Unit Options:\n" + options + "\n";
-		
-		return unit;
-	}
+    // Constructors
 
+    /**
+     * Required by Hibernate.
+     */
+    protected UnitDescription() {
+    }
+
+    public UnitDescription(
+            String name,
+            int minSize,
+            int maxSize,
+            UnitRole role) {
+
+        this.name = name;
+        this.minSize = minSize;
+        this.maxSize = maxSize;
+        this.role = role;
+    }
+
+    public UnitDescription(
+            String name,
+            int minSize,
+            int maxSize,
+            UnitRole role,
+            Set<UnitType> types,
+            Set<OptionGroup> options,
+            List<ModelDescription> models,
+            ModelDescription modelToAdd) {
+
+        this.name = name;
+        this.minSize = minSize;
+        this.maxSize = maxSize;
+        this.role = role;
+        this.types = types == null
+                ? new HashSet<>()
+                : new HashSet<>(types);
+        this.options = options == null
+                ? new HashSet<>()
+                : new HashSet<>(options);
+        this.models = models == null
+                ? new ArrayList<>()
+                : new ArrayList<>(models);
+        this.modelToAdd = modelToAdd;
+    }
+
+    public UnitDescription(
+            String name,
+            int minSize,
+            int maxSize,
+            UnitRole role,
+            Set<OptionGroup> options,
+            List<ModelDescription> models,
+            ModelDescription modelToAdd) {
+
+        this.name = name;
+        this.minSize = minSize;
+        this.maxSize = maxSize;
+        this.role = role;
+        this.options = options == null
+                ? new HashSet<>()
+                : new HashSet<>(options);
+        this.models = models == null
+                ? new ArrayList<>()
+                : new ArrayList<>(models);
+        this.types = new HashSet<>();
+        this.modelToAdd = modelToAdd;
+    }
+
+    // Getters and Setters
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Set<UnitType> getTypes() {
+        return Collections.unmodifiableSet(this.types);
+    }
+
+    public Boolean isType(UnitType type) {
+
+        for (UnitType t : types) {
+            if (t.isType(type)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public UnitRole getRole() {
+        return role;
+    }
+
+    public void setRole(UnitRole role) {
+        this.role = role;
+    }
+
+    public int getMinSize() {
+        return minSize;
+    }
+
+    public void setMinSize(int minSize) {
+        this.minSize = minSize;
+    }
+
+    public int getMaxSize() {
+        return maxSize;
+    }
+
+    public void setMaxSize(int maxSize) {
+        this.maxSize = maxSize;
+    }
+
+    public Set<OptionGroup> getOptions() {
+        return Collections.unmodifiableSet(options);
+    }
+
+    public List<ModelDescription> getModels() {
+        return Collections.unmodifiableList(models);
+    }
+
+    public Boolean containsModel(ModelDescription model) {
+        return models.contains(model);
+    }
+
+    public void setModelToAdd(ModelDescription model) {
+        this.modelToAdd = model;
+    }
+
+    public ModelDescription getModelToAdd() {
+        return this.modelToAdd;
+    }
+
+    public void setTypes(Set<UnitType> types) {
+        this.types = types == null
+                ? new HashSet<>()
+                : new HashSet<>(types);
+    }
+
+    public void setOptions(Set<OptionGroup> options) {
+        this.options = options == null
+                ? new HashSet<>()
+                : new HashSet<>(options);
+    }
+
+    public void setModels(List<ModelDescription> models) {
+        this.models = models == null
+                ? new ArrayList<>()
+                : new ArrayList<>(models);
+    }
+
+    // toString
+
+    @Override
+    public String toString() {
+
+        StringBuilder unit = new StringBuilder();
+
+        for (ModelDescription model : models) {
+            unit.append(model.toString()).append("\n");
+        }
+
+        unit.append("Unit Options:\n")
+            .append(options)
+            .append("\n");
+
+        return unit.toString();
+    }
 }
