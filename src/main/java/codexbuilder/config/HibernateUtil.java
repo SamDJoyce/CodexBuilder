@@ -17,6 +17,7 @@ import codexbuilder.model.effects.RemoveWargearEffect;
 import codexbuilder.model.effects.ReplaceModelEffect;
 import codexbuilder.model.effects.ReplaceWargearEffect;
 import codexbuilder.model.options.OptionChoice;
+import codexbuilder.model.options.OptionGroup;
 import codexbuilder.model.requirements.ArmouryPointsLimitReq;
 import codexbuilder.model.requirements.ArmouryWeaponLimitReq;
 import codexbuilder.model.requirements.CannotHaveGearReq;
@@ -68,8 +69,9 @@ public class HibernateUtil {
                 .addAnnotatedClass(ReplaceModelEffect.class)
                 .addAnnotatedClass(ReplaceWargearEffect.class)
                 
-                // OptionChoice
+                // Options and Groups
                 .addAnnotatedClass(OptionChoice.class)
+                .addAnnotatedClass(OptionGroup.class)
                 
                 .buildSessionFactory();
 

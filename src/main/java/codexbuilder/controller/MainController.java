@@ -7,16 +7,19 @@ import org.hibernate.SessionFactory;
 
 import codexbuilder.config.HibernateUtil;
 import codexbuilder.dao.EffectDAO;
+import codexbuilder.dao.GroupDAO;
 import codexbuilder.dao.OptionDAO;
 import codexbuilder.dao.RequirementDAO;
 import codexbuilder.dao.StatLineDAO;
 import codexbuilder.dao.WargearDAO;
 import codexbuilder.repository.EffectRepository;
+import codexbuilder.repository.GroupRepository;
 import codexbuilder.repository.OptionRepository;
 import codexbuilder.repository.RequirementRepository;
 import codexbuilder.repository.StatLineRepository;
 import codexbuilder.repository.WargearRepository;
 import codexbuilder.viewmodel.EffectViewModel;
+import codexbuilder.viewmodel.GroupViewModel;
 import codexbuilder.viewmodel.OptionViewModel;
 import codexbuilder.viewmodel.RequirementViewModel;
 import codexbuilder.viewmodel.StatLineViewModel;
@@ -29,18 +32,18 @@ public class MainController {
     private WargearController wargearViewController;
     @FXML
     private StatLineController statLineViewController;
-//    @FXML
-//    private ModelController modelViewController;
-//    @FXML
-//    private UnitController unitViewController;
-//    @FXML
-//    private GroupController groupViewController;
+    @FXML
+    private GroupController groupViewController;
     @FXML 
     private OptionController optionViewController;
     @FXML
     private RequirementController requirementViewController;
     @FXML
     private EffectController effectViewController;
+//  @FXML
+//  private ModelController modelViewController;
+//  @FXML
+//  private UnitController unitViewController;
     
 
     private SessionFactory sessionFactory;
@@ -51,6 +54,9 @@ public class MainController {
     private RequirementRepository 	reqRepository;
     private EffectRepository		effectRepository;
     private OptionRepository		optionRepository;
+    private GroupRepository 		groupRepository;
+//    private ModelRepository			modelRepo;
+//    private UnitRepository			unitRepo;
     
     // ViewModels
     private WargearViewModel 	 	wargearViewModel;
@@ -58,6 +64,9 @@ public class MainController {
     private RequirementViewModel	reqViewModel;
     private EffectViewModel			effectViewModel;
     private OptionViewModel			optionViewModel;
+    private GroupViewModel 			groupViewModel;
+//    private ModelViewModel			modelViewModel;
+//    private UnitViewModel			unitViewModel;
     
     /**
      * Initializes the main application view and its tab views.
@@ -70,7 +79,7 @@ public class MainController {
        initializeRequirements();
        initializeEffects();
        initializeOptions();
-       //initializeGroups();
+       initializeGroups();
        //initializeModels();
        //initializeUnits();
        
@@ -147,7 +156,6 @@ public class MainController {
     /**
      * Sets up and connects the Options repository and ViewModel.
      */
-
     private void initializeOptions() {
 
         // Create the Option repository.
@@ -168,12 +176,29 @@ public class MainController {
                 effectViewModel.getEffects()
         );
     }
-    
+   
     /**
-     * Sets up and connects the Option Group repository and view model
+     * Sets up and connects the OptionGroup repository and ViewModel.
      */
     private void initializeGroups() {
-    	// TODO
+
+        // Create the Group repository.
+        groupRepository = new GroupDAO(sessionFactory);
+
+        // Create the Group ViewModel.
+        groupViewModel = new GroupViewModel(groupRepository);
+
+        // Load existing OptionGroups.
+        groupViewModel.loadGroups();
+
+        // Connect the ViewModel to the Group controller.
+        groupViewController.setViewModel(groupViewModel);
+
+        // Supply the shared Requirements and Options lists.
+        groupViewController.setReferenceData(
+                reqViewModel.getRequirements(),
+                optionViewModel.getOptions()
+        );
     }
     
     /**

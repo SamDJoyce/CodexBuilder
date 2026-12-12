@@ -47,12 +47,15 @@
 	            	</content>
 	            </Tab>
 	            <!-- Groups Tab -->
-	            <Tab text="Option groups">
-	            	<content>
-	            	
-	            	</content>
-	            </Tab>
-	            <!-- Options Tab -->
+				<Tab text="Option groups">
+				    <content>
+				        <fx:include
+				            fx:id="groupView"
+				            source="GroupView.fxml"
+				        />
+				    </content>
+				</Tab>
+				<!-- Options Tab -->
 				<Tab text="Options">
 				    <content>
 				        <fx:include

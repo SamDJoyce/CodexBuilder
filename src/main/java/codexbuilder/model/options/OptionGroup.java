@@ -6,6 +6,7 @@ import java.util.Set;
 
 import codexbuilder.model.requirements.AbstractRequirement;
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,7 +14,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
 
+@Entity
+@Table(name = "option_groups")
 public class OptionGroup {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -180,17 +184,17 @@ public class OptionGroup {
 	    if (this == obj) {
 	        return true;
 	    }
+
 	    if (!(obj instanceof OptionGroup other)) {
 	        return false;
 	    }
-	    return name.equalsIgnoreCase(other.name)
-	    	&& minSelections == other.minSelections
-	    	&& maxSelections == other.maxSelections;
+
+	    return id != null && id.equals(other.id);
 	}
-	
+
 	@Override
 	public int hashCode() {
-		return Objects.hash(name, minSelections, maxSelections);
+	    return OptionGroup.class.hashCode();
 	}
 	
 }

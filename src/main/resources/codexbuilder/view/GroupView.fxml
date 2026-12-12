@@ -1,1 +1,155 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox
+    id="group-pane"
+    prefHeight="500.0"
+    prefWidth="760.0"
+    spacing="12.0"
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="codexbuilder.controller.GroupController">
+
+    <padding>
+        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
+    </padding>
+
+    <SplitPane dividerPositions="0.3" VBox.vgrow="ALWAYS">
+        <items>
+
+            <!-- Existing Groups -->
+            <VBox minWidth="160.0" prefWidth="200.0" spacing="8.0">
+
+                <Label
+                    style="-fx-font-weight: bold;"
+                    text="Existing Groups"/>
+
+                <ListView
+                    fx:id="existingGroupListView"
+                    VBox.vgrow="ALWAYS"/>
+
+            </VBox>
+
+            <!-- Group Details -->
+            <VBox minWidth="300.0" spacing="12.0">
+
+                <Label
+                    style="-fx-font-size: 16px; -fx-font-weight: bold;"
+                    text="Group Details"/>
+
+                <Separator/>
+
+                <!-- Basic Properties -->
+                <VBox spacing="8.0">
+
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <Label minWidth="120.0" text="Name"/>
+
+                        <TextField
+                            fx:id="groupNameField"
+                            promptText="Enter group name"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <Label minWidth="120.0" text="Minimum selections"/>
+
+                        <TextField
+                            fx:id="minSelectionsField"
+                            promptText="Minimum"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <Label minWidth="120.0" text="Maximum selections"/>
+
+                        <TextField
+                            fx:id="maxSelectionsField"
+                            promptText="Maximum"
+                            HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                </VBox>
+
+                <Separator/>
+
+                <!-- Requirements -->
+                <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+
+                    <Label
+                        style="-fx-font-weight: bold;"
+                        text="Requirements"/>
+
+                    <Label
+                        style="-fx-font-size: 11px;"
+                        text="Select all requirements that apply."/>
+
+                    <ListView
+                        fx:id="groupRequirementsListView"
+                        prefHeight="120.0"
+                        VBox.vgrow="ALWAYS"/>
+
+                </VBox>
+
+                <Separator/>
+
+                <!-- Options -->
+                <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+
+                    <Label
+                        style="-fx-font-weight: bold;"
+                        text="Options"/>
+
+                    <Label
+                        style="-fx-font-size: 11px;"
+                        text="Select all options belonging to this group."/>
+
+                    <ListView
+                        fx:id="groupOptionsListView"
+                        prefHeight="120.0"
+                        VBox.vgrow="ALWAYS"/>
+
+                </VBox>
+
+                <!-- Validation Message -->
+                <Label
+                    fx:id="errorLabel"
+                    textFill="FIREBRICK"
+                    wrapText="true"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <!-- Action Buttons -->
+                <HBox spacing="8.0">
+
+                    <Button
+                        onAction="#handleNew"
+                        text="New"/>
+
+                    <Button
+                        defaultButton="true"
+                        onAction="#handleSave"
+                        text="Save Group"/>
+
+                    <Button
+                        onAction="#handleDelete"
+                        text="Delete"/>
+
+                </HBox>
+
+            </VBox>
+
+        </items>
+    </SplitPane>
+
+</VBox>

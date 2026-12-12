@@ -81,89 +81,88 @@ public class GroupViewModel {
 		selectGroup(null);
 	}
 	
-	public void SaveGroup() {
-		validationMessage.set("");
-		
-		// Validate Name
-        if (name.get() == null 
-        ||  name.get().isBlank()) {
+	/**
+	 * Save a new or existing OptionGroup.
+	 */
+	public void saveGroup() {
 
-            validationMessage.set(
-                    "Group name cannot be empty."
-            );
+	    validationMessage.set("");
 
-            throw new IllegalArgumentException(
-                    validationMessage.get()
-            );
-        }
-        
-        // Validate minSelections
-        if (minSelections.get() < 0) {
-        	validationMessage.set(
-        			"Minimum selections must be 0 or greater."
-        	);
-        	throw new IllegalArgumentException(
-        				validationMessage.get()
-        			);
-        }
-        
-        // Validate maxSelections
-        if (maxSelections.get() < 1) {
-        	validationMessage.set(
-        			"maximum selections must be at least 1."
-        	);
-        	throw new IllegalArgumentException(
-        				validationMessage.get()
-        			);
-        }
-        // Validate options
-        if (options == null
-        ||  options.isEmpty()) {
-        	validationMessage.set(
-        			"Must select at least one Option Choice for a group."
-        	);
-        	throw new IllegalArgumentException(
-        				validationMessage.get()
-        			);
-        }
-        
-        OptionGroup group = selectedGroup.get();
-        // Create a new entity if no existing record is selected
-        if (group == null) {
-        	group = OptionGroup.create(
-        			name.get().trim(), 
-        			minSelections.get(), 
-        			maxSelections.get()
-        	);
-        }
-        // Apply current form values
-        applyFields(group);
-        
-        // Save and obtain the DB generated ID
-        OptionGroup savedGroup = groupRepo.save(group);
-		
-        // Update the selected group
-        selectGroup(group);
-        
-        // Update the existing ObservableList.
-        boolean updated = false;
+	    // Validate name.
+	    if (name.get() == null || name.get().isBlank()) {
+	        validationMessage.set(
+	                "Group name cannot be empty."
+	        );
+	        throw new IllegalArgumentException(validationMessage.get());
+	    }
 
-        for (int i = 0; i < groups.size(); i++) {
+	    // Validate minimum selections.
+	    if (minSelections.get() < 0) {
+	        validationMessage.set(
+	                "Minimum selections must be 0 or greater."
+	        );
+	        throw new IllegalArgumentException(validationMessage.get());
+	    }
 
-            if (groups.get(i).getId()
-                    .equals(savedGroup.getId())) {
+	    // Validate maximum selections.
+	    if (maxSelections.get() < 1) {
+	        validationMessage.set(
+	                "Maximum selections must be at least 1."
+	        );
+	        throw new IllegalArgumentException(validationMessage.get());
+	    }
 
-            	groups.set(i, savedGroup);
-                updated = true;
-                break;
-            }
-        }
+	    // Minimum cannot exceed maximum.
+	    if (minSelections.get() > maxSelections.get()) {
+	        validationMessage.set(
+	                "Minimum selections cannot exceed maximum selections."
+	        );
+	        throw new IllegalArgumentException(validationMessage.get());
+	    }
 
-        // Add new options to the list.
-        if (!updated) {
-        	groups.add(savedGroup);
-        }
-        
+	    // Validate options.
+	    if (options.isEmpty()) {
+	        validationMessage.set(
+	                "Must select at least one Option Choice for a group."
+	        );
+	        throw new IllegalArgumentException(validationMessage.get());
+	    }
+
+	    OptionGroup group = selectedGroup.get();
+
+	    // Create a new entity if necessary.
+	    if (group == null) {
+	        group = OptionGroup.create(
+	                name.get().trim(),
+	                minSelections.get(),
+	                maxSelections.get()
+	        );
+	    }
+
+	    // Apply current form values.
+	    applyFields(group);
+
+	    // Save the group.
+	    OptionGroup savedGroup = groupRepo.save(group);
+
+	    // Update the existing ObservableList.
+	    boolean updated = false;
+
+	    for (int i = 0; i < groups.size(); i++) {
+
+	        if (groups.get(i).getId().equals(savedGroup.getId())) {
+	            groups.set(i, savedGroup);
+	            updated = true;
+	            break;
+	        }
+	    }
+
+	    if (!updated) {
+	        groups.add(savedGroup);
+	    }
+
+	    // Select the entity returned by Hibernate.
+	    selectGroup(savedGroup);
 	}
 	
 	public boolean deleteGroup() {
