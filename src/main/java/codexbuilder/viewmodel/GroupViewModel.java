@@ -77,12 +77,115 @@ public class GroupViewModel {
 		options.addAll(group.getChoices());
 	}
 	
+	public void newGroup() {
+		selectGroup(null);
+	}
+	
 	public void SaveGroup() {
-		// TODO
+		validationMessage.set("");
+		
+		// Validate Name
+        if (name.get() == null 
+        ||  name.get().isBlank()) {
+
+            validationMessage.set(
+                    "Group name cannot be empty."
+            );
+
+            throw new IllegalArgumentException(
+                    validationMessage.get()
+            );
+        }
+        
+        // Validate minSelections
+        if (minSelections.get() < 0) {
+        	validationMessage.set(
+        			"Minimum selections must be 0 or greater."
+        	);
+        	throw new IllegalArgumentException(
+        				validationMessage.get()
+        			);
+        }
+        
+        // Validate maxSelections
+        if (maxSelections.get() < 1) {
+        	validationMessage.set(
+        			"maximum selections must be at least 1."
+        	);
+        	throw new IllegalArgumentException(
+        				validationMessage.get()
+        			);
+        }
+        // Validate options
+        if (options == null
+        ||  options.isEmpty()) {
+        	validationMessage.set(
+        			"Must select at least one Option Choice for a group."
+        	);
+        	throw new IllegalArgumentException(
+        				validationMessage.get()
+        			);
+        }
+        
+        OptionGroup group = selectedGroup.get();
+        // Create a new entity if no existing record is selected
+        if (group == null) {
+        	group = OptionGroup.create(
+        			name.get().trim(), 
+        			minSelections.get(), 
+        			maxSelections.get()
+        	);
+        }
+        // Apply current form values
+        applyFields(group);
+        
+        // Save and obtain the DB generated ID
+        OptionGroup savedGroup = groupRepo.save(group);
+		
+        // Update the selected group
+        selectGroup(group);
+        
+        // Update the existing ObservableList.
+        boolean updated = false;
+
+        for (int i = 0; i < groups.size(); i++) {
+
+            if (groups.get(i).getId()
+                    .equals(savedGroup.getId())) {
+
+            	groups.set(i, savedGroup);
+                updated = true;
+                break;
+            }
+        }
+
+        // Add new options to the list.
+        if (!updated) {
+        	groups.add(savedGroup);
+        }
+        
 	}
 	
 	public boolean deleteGroup() {
-		// TODO
+		OptionGroup group = selectedGroup.get();
+		
+		// Null check
+		if (group == null) {
+			return false;
+		}
+		
+		// Delete from DB
+		groupRepo.delete(group);
+		
+		groups.removeIf( existingGroup ->
+			existingGroup.getId().equals(group.getId())
+		);
+		
+		// Clear selection and form
+		selectGroup(null);
+		
+		validationMessage.set("");
+		
 		return true;
 	}
 	
@@ -102,5 +205,41 @@ public class GroupViewModel {
 		
 		group.setRequirements(new HashSet<>(requirements));
 		group.setChoices(new HashSet<>(options));
+	}
+
+	public GroupRepository getGroupRepo() {
+		return groupRepo;
+	}
+
+	public ObservableList<OptionGroup> getGroups() {
+		return groups;
+	}
+
+	public ObjectProperty<OptionGroup> getSelectedGroup() {
+		return selectedGroup;
+	}
+
+	public StringProperty getValidationMessage() {
+		return validationMessage;
+	}
+
+	public StringProperty getName() {
+		return name;
+	}
+
+	public IntegerProperty getMinSelections() {
+		return minSelections;
+	}
+
+	public IntegerProperty getMaxSelections() {
+		return maxSelections;
+	}
+
+	public ObservableSet<AbstractRequirement> getRequirements() {
+		return requirements;
+	}
+
+	public ObservableSet<OptionChoice> getOptions() {
+		return options;
 	}
 }

@@ -125,6 +125,17 @@ public class OptionGroup {
 		return maxSelections;
 	}
 
+	public static OptionGroup create(
+			String name,
+			int minSelections,
+			int maxSelections) {
+		return new OptionGroup(
+					name,
+					new HashSet<OptionChoice>(),
+					new HashSet<AbstractRequirement>(),
+					minSelections,
+					maxSelections);
+	}
 
 	public static OptionGroup create(
 			String name,

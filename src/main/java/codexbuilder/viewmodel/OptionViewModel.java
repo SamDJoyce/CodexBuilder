@@ -92,7 +92,7 @@ public class OptionViewModel {
     /**
      * Clear the form and deselect any existing option.
      */
-    private void newOption() {
+    public void newOption() {
         selectOption(null);
     }
 
@@ -104,7 +104,8 @@ public class OptionViewModel {
         validationMessage.set("");
 
         // Validate name.
-        if (name.get() == null || name.get().isBlank()) {
+        if (name.get() == null 
+        ||  name.get().isBlank()) {
 
             validationMessage.set(
                     "Option name cannot be empty."
@@ -198,7 +199,7 @@ public class OptionViewModel {
     /**
      * Return the form to a blank state.
      */
-    private void clearFields() {
+    public void clearFields() {
 
         name.set("");
         points.set(0);
@@ -212,7 +213,7 @@ public class OptionViewModel {
      *
      * @param option the OptionChoice to update
      */
-    private void applyFields(OptionChoice option) {
+    public void applyFields(OptionChoice option) {
         option.setName(name.get().trim());
         option.setPoints(points.get());
 
