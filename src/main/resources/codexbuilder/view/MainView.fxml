@@ -35,11 +35,14 @@
               		</content>
               	</Tab>
     			<!-- Models Tab -->
-	            <Tab text="Models">
-	            	<content>
-	            	
-	            	</content>
-	            </Tab>
+				<Tab text="Models">
+				    <content>
+				        <fx:include
+				            fx:id="modelView"
+				            source="ModelView.fxml"
+				        />
+				    </content>
+				</Tab>
 	            <!-- Units Tab -->
 	            <Tab text="Units">
 	            	<content>

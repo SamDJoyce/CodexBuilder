@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<SplitPane dividerPositions="0.28"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="codexbuilder.controller.ModelController">
+
+    <!-- Existing Models -->
+    <items>
+        <VBox spacing="8" prefWidth="220">
+
+            <Label text="Existing Models"/>
+
+            <ListView fx:id="existingModelsListView"
+                      VBox.vgrow="ALWAYS"/>
+
+        </VBox>
+
+        <!-- Model Details -->
+        <VBox spacing="8" prefWidth="600">
+
+            <Label text="Model Details"/>
+
+            <Separator/>
+
+            <Label text="Name"/>
+            <TextField fx:id="modelNameField"
+                       promptText="Enter model name"/>
+
+            <Label text="Base Points"/>
+            <TextField fx:id="basePointsField"
+                       promptText="Enter base points"/>
+
+            <Separator/>
+
+            <Label text="StatLine"/>
+            <ListView fx:id="statLineListView"
+                      prefHeight="100"
+                      maxHeight="100"/>
+
+            <Label text="Unit Types (select multiple)"/>
+            <ListView fx:id="unitTypesListView"
+                      prefHeight="110"
+                      maxHeight="110"/>
+
+            <Label text="Default Wargear (select multiple)"/>
+            <ListView fx:id="defaultGearListView"
+                      prefHeight="110"
+                      maxHeight="110"/>
+
+            <Label text="Option Groups (select multiple)"/>
+            <ListView fx:id="optionGroupsListView"
+                      prefHeight="110"
+                      maxHeight="110"/>
+
+            <Separator/>
+
+            <Label fx:id="errorLabel"
+                   text=""
+                   wrapText="true"/>
+
+            <HBox spacing="8">
+                <Button text="New"
+                        onAction="#handleNew"/>
+
+                <Button text="Save Model"
+                        onAction="#handleSave"/>
+
+                <Button fx:id="deleteModelButton"
+                        text="Delete"
+                        onAction="#handleDelete"/>
+            </HBox>
+
+        </VBox>
+    </items>
+</SplitPane>

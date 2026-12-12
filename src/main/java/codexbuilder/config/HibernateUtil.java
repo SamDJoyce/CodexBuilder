@@ -3,9 +3,11 @@ package codexbuilder.config;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
+import codexbuilder.model.ModelDescription;
 import codexbuilder.model.StatLineInfantry;
 import codexbuilder.model.StatLineVehicle;
 import codexbuilder.model.StatLineWalker;
+import codexbuilder.model.UnitDescription;
 import codexbuilder.model.WargearDescription;
 import codexbuilder.model.effects.AddGearToSquadEffect;
 import codexbuilder.model.effects.AddModelEffect;
@@ -72,6 +74,10 @@ public class HibernateUtil {
                 // Options and Groups
                 .addAnnotatedClass(OptionChoice.class)
                 .addAnnotatedClass(OptionGroup.class)
+                
+                // Models and Units
+                .addAnnotatedClass(ModelDescription.class)
+                //.addAnnotatedClass(UnitDescription.class)
                 
                 .buildSessionFactory();
 

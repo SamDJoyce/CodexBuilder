@@ -214,6 +214,13 @@ public class OptionViewModel {
      * @param option the OptionChoice to update
      */
     public void applyFields(OptionChoice option) {
+    	
+    	if (option == null) {
+    		throw new IllegalArgumentException(
+    				"Option cannot be null."
+    				);
+    	}
+    	
         option.setName(name.get().trim());
         option.setPoints(points.get());
 

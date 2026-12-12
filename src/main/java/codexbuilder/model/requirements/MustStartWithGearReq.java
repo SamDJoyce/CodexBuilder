@@ -16,6 +16,7 @@ public class MustStartWithGearReq extends AbstractRequirement{
 
 	@Column(nullable = false)
 	private String name;
+	
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "required_gear_id")
 	private WargearDescription requiredGear;

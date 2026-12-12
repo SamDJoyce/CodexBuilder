@@ -8,18 +8,21 @@ import org.hibernate.SessionFactory;
 import codexbuilder.config.HibernateUtil;
 import codexbuilder.dao.EffectDAO;
 import codexbuilder.dao.GroupDAO;
+import codexbuilder.dao.ModelDAO;
 import codexbuilder.dao.OptionDAO;
 import codexbuilder.dao.RequirementDAO;
 import codexbuilder.dao.StatLineDAO;
 import codexbuilder.dao.WargearDAO;
 import codexbuilder.repository.EffectRepository;
 import codexbuilder.repository.GroupRepository;
+import codexbuilder.repository.ModelRepository;
 import codexbuilder.repository.OptionRepository;
 import codexbuilder.repository.RequirementRepository;
 import codexbuilder.repository.StatLineRepository;
 import codexbuilder.repository.WargearRepository;
 import codexbuilder.viewmodel.EffectViewModel;
 import codexbuilder.viewmodel.GroupViewModel;
+import codexbuilder.viewmodel.ModelViewModel;
 import codexbuilder.viewmodel.OptionViewModel;
 import codexbuilder.viewmodel.RequirementViewModel;
 import codexbuilder.viewmodel.StatLineViewModel;
@@ -40,8 +43,8 @@ public class MainController {
     private RequirementController requirementViewController;
     @FXML
     private EffectController effectViewController;
-//  @FXML
-//  private ModelController modelViewController;
+    @FXML
+    private ModelController modelViewController;
 //  @FXML
 //  private UnitController unitViewController;
     
@@ -55,7 +58,7 @@ public class MainController {
     private EffectRepository		effectRepository;
     private OptionRepository		optionRepository;
     private GroupRepository 		groupRepository;
-//    private ModelRepository			modelRepo;
+    private ModelRepository			modelRepo;
 //    private UnitRepository			unitRepo;
     
     // ViewModels
@@ -65,7 +68,7 @@ public class MainController {
     private EffectViewModel			effectViewModel;
     private OptionViewModel			optionViewModel;
     private GroupViewModel 			groupViewModel;
-//    private ModelViewModel			modelViewModel;
+    private ModelViewModel			modelViewModel;
 //    private UnitViewModel			unitViewModel;
     
     /**
@@ -80,12 +83,12 @@ public class MainController {
        initializeEffects();
        initializeOptions();
        initializeGroups();
-       //initializeModels();
+       initializeModels();
        //initializeUnits();
        
        
        
-    }
+    } 
     
     /**
      * Sets up and connects the wargear repository and view model.
@@ -205,7 +208,20 @@ public class MainController {
      * Sets up and connects the model repository and view model
      */
     private void initializeModels() {
-    	// TODO
+
+        // Create the Model repository.
+        modelRepo = new ModelDAO(sessionFactory);
+
+        // Create the Model ViewModel using shared reference lists.
+        modelViewModel = new ModelViewModel(
+                modelRepo,
+                statViewModel.getStatLines(),
+                wargearViewModel.getWargearItems(),
+                groupViewModel.getGroups()
+        );
+
+        // Connect the ViewModel to the Model controller.
+        modelViewController.setViewModel(modelViewModel);
     }
     
     /**
