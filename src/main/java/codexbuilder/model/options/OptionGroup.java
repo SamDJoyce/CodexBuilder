@@ -5,13 +5,48 @@ import java.util.Objects;
 import java.util.Set;
 
 import codexbuilder.model.requirements.AbstractRequirement;
+import jakarta.persistence.Column;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 
 public class OptionGroup {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+	
+    @Column(nullable = false)
 	private String name;
-	private Set<OptionChoice> choices;
-	private Set<AbstractRequirement> requirements;
+	
+	@ManyToMany(fetch = FetchType.LAZY)
+	@JoinTable(
+			name = "group_choices",
+			joinColumns = @JoinColumn(name = "group_id"),
+			inverseJoinColumns = @JoinColumn(name = "option_id")
+	)
+	private Set<OptionChoice> choices = new HashSet<>();
+	
+	@ManyToMany(fetch = FetchType.LAZY)
+	@JoinTable(
+			name = "group_requirements",
+			joinColumns = @JoinColumn(name = "group_id"),
+			inverseJoinColumns = @JoinColumn(name = "requirement_id")
+	)
+	private Set<AbstractRequirement> requirements = new HashSet<>();
+	
+	@Column
 	private int minSelections;
+	
+	@Column
 	private int maxSelections;
+	
+	// Constructors
+	
+	public OptionGroup() {};
 	
 	public OptionGroup(
 			String name,
@@ -38,13 +73,28 @@ public class OptionGroup {
 	}
 	
 
+	public Long getId() {
+		return this.id;
+	}
+	
+	public void setId(Long id) {
+		this.id = id;
+	}
 
 	public String getName() {
 		return name;
 	}
+	
+	public void setName(String name) {
+		this.name = name;
+	}
 
 	public Set<OptionChoice> getChoices() {
 		return choices;
+	}
+	
+	public void setChoices(Set<OptionChoice> choices) {
+		this.choices = choices;
 	}
 	
 	public boolean containsChoice(OptionChoice choice) {
@@ -55,17 +105,26 @@ public class OptionGroup {
 		return requirements;
 	}
 	
+	public void setRequirements(Set<AbstractRequirement> requirements) {
+		this.requirements = requirements;
+	}
+	
+	public void setMinSelections(int minSelections) {
+		this.minSelections = minSelections;
+	}
+	
 	public int getMinSelections() {
 		return minSelections;
+	}
+	
+	public void setMaxSelections(int maxSelections) {
+		this.maxSelections = maxSelections;
 	}
 	
 	public int getMaxSelections() {
 		return maxSelections;
 	}
 
-	public void setRequirements(Set<AbstractRequirement> requirements) {
-		this.requirements = requirements;
-	}
 
 	public static OptionGroup create(
 			String name,

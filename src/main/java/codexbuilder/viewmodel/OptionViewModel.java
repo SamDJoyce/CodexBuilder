@@ -92,7 +92,7 @@ public class OptionViewModel {
     /**
      * Clear the form and deselect any existing option.
      */
-    public void newOption() {
+    private void newOption() {
         selectOption(null);
     }
 
@@ -198,7 +198,7 @@ public class OptionViewModel {
     /**
      * Return the form to a blank state.
      */
-    public void clearFields() {
+    private void clearFields() {
 
         name.set("");
         points.set(0);
@@ -212,7 +212,7 @@ public class OptionViewModel {
      *
      * @param option the OptionChoice to update
      */
-    public void applyFields(OptionChoice option) {
+    private void applyFields(OptionChoice option) {
         option.setName(name.get().trim());
         option.setPoints(points.get());
 

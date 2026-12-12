@@ -16,7 +16,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Transient;
 
 @Entity
 public class OptionChoice {
@@ -32,10 +31,6 @@ public class OptionChoice {
 
     @Column(nullable = false)
     private int points;
-
-    // TODO OptionGroups are not implemented yet
-    @Transient
-    private OptionGroup parentGroup;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
@@ -98,14 +93,6 @@ public class OptionChoice {
 
     public void setPoints(int points) {
         this.points = points;
-    }
-
-    public OptionGroup getParentGroup() {
-        return parentGroup;
-    }
-
-    public void setParentGroup(OptionGroup parentGroup) {
-        this.parentGroup = parentGroup;
     }
 
     public Set<AbstractRequirement> getRequirements() {

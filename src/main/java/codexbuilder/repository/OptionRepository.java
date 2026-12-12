@@ -7,7 +7,7 @@ import codexbuilder.model.options.OptionChoice;
 public interface OptionRepository {
 	
 	/**
-	 * Retrieve all OptinChoices from the DB
+	 * Retrieve all OptionChoices from the DB
 	 * 
 	 * @return	a list of all OptionChoices in the DB
 	 */
