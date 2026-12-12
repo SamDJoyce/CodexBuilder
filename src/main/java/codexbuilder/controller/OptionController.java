@@ -1,8 +1,6 @@
 
 package codexbuilder.controller;
 
-import java.util.Collection;
-
 import codexbuilder.model.effects.AbstractEffect;
 import codexbuilder.model.options.OptionChoice;
 import codexbuilder.model.requirements.AbstractRequirement;
@@ -45,12 +43,6 @@ public class OptionController {
     @FXML
     private Label errorLabel;
 
-    private final ObservableList<AbstractRequirement> availableRequirements =
-            FXCollections.observableArrayList();
-
-    private final ObservableList<AbstractEffect> availableEffects =
-            FXCollections.observableArrayList();
-
     /**
      * Prevents programmatic control updates from being
      * treated as user input.
@@ -70,8 +62,6 @@ public class OptionController {
         optionEffectsListView.getSelectionModel()
                 .setSelectionMode(SelectionMode.MULTIPLE);
 
-        optionRequirementsListView.setItems(availableRequirements);
-        optionEffectsListView.setItems(availableEffects);
 
         // Display option names in the existing options list.
         existingOptionListView.setCellFactory(listView ->
@@ -215,18 +205,20 @@ public class OptionController {
      * associated with an OptionChoice.
      */
     public void setReferenceData(
-            Collection<AbstractRequirement> requirements,
-            Collection<AbstractEffect> effects) {
+            ObservableList<AbstractRequirement> requirements,
+            ObservableList<AbstractEffect> effects) {
 
-        availableRequirements.setAll(
-                requirements == null
-                        ? java.util.Collections.emptyList()
-                        : requirements);
-
-        availableEffects.setAll(
-                effects == null
-                        ? java.util.Collections.emptyList()
-                        : effects);
+        optionRequirementsListView.setItems(
+        			requirements == null
+        						 ? FXCollections.observableArrayList()
+        						 : requirements
+        		);
+        // Share the EffectViewModel's ObservableList directly.
+        optionEffectsListView.setItems(
+	                effects == null
+	                        ? FXCollections.observableArrayList()
+	                        : effects
+                );
 
         if (viewModel != null) {
             updateFormFromViewModel();

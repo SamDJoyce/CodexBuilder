@@ -70,9 +70,10 @@ public class MainController {
        initializeRequirements();
        initializeEffects();
        initializeOptions();
+       //initializeGroups();
        //initializeModels();
        //initializeUnits();
-       //initializeGroups();
+       
        
        
     }
@@ -141,35 +142,12 @@ public class MainController {
     			wargearViewModel.getWargearItems(),
     			Collections.emptyList()
     	);
-;    }
-    
-    /**
-     * Sets up and connects the model repository and view model
-     */
-    private void initializeModels() {
-    	// TODO
     }
     
-    /**
-     * Sets up and connects the Unit repository and view model
-     */
-    private void initializeUnits() {
-    	// TODO
-    }
-    
-    /**
-     * Sets up and connects the Option Group repository and view model
-     */
-    private void initializeGroups() {
-    	// TODO
-    }
-    
-    /**
-     * Sets up and connects the Options repository and view model
-     */
     /**
      * Sets up and connects the Options repository and ViewModel.
      */
+
     private void initializeOptions() {
 
         // Create the Option repository.
@@ -190,5 +168,29 @@ public class MainController {
                 effectViewModel.getEffects()
         );
     }
+    
+    /**
+     * Sets up and connects the Option Group repository and view model
+     */
+    private void initializeGroups() {
+    	// TODO
+    }
+    
+    /**
+     * Sets up and connects the model repository and view model
+     */
+    private void initializeModels() {
+    	// TODO
+    }
+    
+    /**
+     * Sets up and connects the Unit repository and view model
+     */
+    private void initializeUnits() {
+    	// TODO
+    }
+    
+
+
 
 }
