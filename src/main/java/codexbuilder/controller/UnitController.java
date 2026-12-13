@@ -37,6 +37,9 @@ public class UnitController {
     private TextField maxSizeField;
 
     @FXML
+    private ComboBox<ModelDescription> modelToAddComboBox;
+    
+    @FXML
     private ComboBox<UnitRole> unitRoleComboBox;
 
     @FXML
@@ -92,7 +95,8 @@ public class UnitController {
                 }
             }
         );
-
+        // Set available models
+        modelToAddComboBox.setItems(viewModel.getAvailableModels());
         // Unit Roles
         unitRoleComboBox.getItems().setAll(UnitRole.values());
 
@@ -119,8 +123,10 @@ public class UnitController {
         );
 
         // Available Models
-        availableModelsComboBox.setItems(
-                viewModel.getAvailableModels());
+        availableModelsComboBox.valueProperty().addListener(
+                (observable, oldValue, newValue) -> {
+                    viewModel.getModelSelection().set(newValue);
+                });
 
         availableModelsComboBox.setCellFactory(listView ->
             new ListCell<ModelDescription>() {
@@ -192,6 +198,9 @@ public class UnitController {
                 maxSizeField,
                 viewModel.getMaxSize());
 
+        modelToAddComboBox.valueProperty()
+        .bindBidirectional(viewModel.getModelToAdd());
+        
         unitRoleComboBox.valueProperty().bindBidirectional(
                 viewModel.getRole());
 
@@ -369,8 +378,10 @@ public class UnitController {
 
         try {
 
-            viewModel.getModelToAdd().set(
-                    availableModelsComboBox.getValue());
+        	viewModel.getModelSelection().set(
+        	        availableModelsComboBox.getValue());
+
+        	viewModel.addModel();
 
             viewModel.addModel();
 

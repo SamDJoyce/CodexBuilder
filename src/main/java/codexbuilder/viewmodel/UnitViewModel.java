@@ -65,6 +65,10 @@ public class UnitViewModel {
             FXCollections.observableArrayList();
 
     // Model selected to add to the Unit
+    private final ObjectProperty<ModelDescription> modelSelection =
+            new SimpleObjectProperty<>();
+    
+    // Model assigned as the default model to add to the unit
     private final ObjectProperty<ModelDescription> modelToAdd =
             new SimpleObjectProperty<>();
 
@@ -109,6 +113,7 @@ public class UnitViewModel {
         types.addAll(unit.getTypes());
         options.addAll(unit.getOptions());
         models.setAll(unit.getModels());
+        modelToAdd.set(unit.getModelToAdd());
     }
 
     /**
@@ -124,7 +129,7 @@ public class UnitViewModel {
      */
     public void addModel() {
 
-        ModelDescription model = modelToAdd.get();
+        ModelDescription model = modelSelection.get();
 
         if (model == null) {
             return;
@@ -132,7 +137,7 @@ public class UnitViewModel {
 
         models.add(model);
 
-        modelToAdd.set(null);
+        modelSelection.set(null);
     }
 
     /**
@@ -310,6 +315,7 @@ public class UnitViewModel {
         models.clear();
 
         modelToAdd.set(null);
+        modelSelection.set(null);
     }
 
     /**
@@ -325,6 +331,7 @@ public class UnitViewModel {
         unit.setTypes(new HashSet<>(types));
         unit.setOptions(new HashSet<>(options));
         unit.setModels(new ArrayList<>(models));
+        unit.setModelToAdd(modelToAdd.get());
     }
 
     // Getters / Property Accessors
@@ -365,6 +372,10 @@ public class UnitViewModel {
         return models;
     }
 
+    public ObjectProperty<ModelDescription> getModelSelection(){
+    	return modelSelection;
+    }
+    
     public ObjectProperty<ModelDescription> getModelToAdd() {
         return modelToAdd;
     }

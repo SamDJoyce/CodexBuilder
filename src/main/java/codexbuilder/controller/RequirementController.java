@@ -64,7 +64,7 @@ public class RequirementController {
 
     private ObservableList<WargearDescription> availableWargear =
             FXCollections.observableArrayList();
-    private final ObservableList<ModelDescription> availableModels =
+    private ObservableList<ModelDescription> availableModels =
             FXCollections.observableArrayList();
 
     /** Prevents programmatic control updates from being treated as user input. */
@@ -143,15 +143,17 @@ public class RequirementController {
      */
     public void setReferenceData(
             ObservableList<WargearDescription> wargear,
-            Collection<ModelDescription> models) {
+            ObservableList<ModelDescription> models
+    ) {
 
         availableWargear = wargear == null
                 ? FXCollections.observableArrayList()
                 : wargear;
 
-        availableModels.setAll(models == null
-                ? Collections.emptyList() : models);
-
+        availableModels = models == null
+                ? FXCollections.observableArrayList()
+                : models;
+        modelComboBox.setItems(availableModels);
         blockingGearComboBox.setItems(availableWargear);
         requiredGearComboBox.setItems(availableWargear);
 

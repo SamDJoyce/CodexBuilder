@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Set;
 
 import codexbuilder.model.options.OptionGroup;
-
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
@@ -22,9 +21,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
 
 @Entity
 @Table(name = "units")
@@ -75,7 +74,8 @@ public class UnitDescription {
     @OrderColumn(name = "model_order")
     private List<ModelDescription> models = new ArrayList<>();
 
-    @Transient
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "model_to_add_id")
     private ModelDescription modelToAdd;
 
     // Constructors

@@ -6,7 +6,9 @@ import codexbuilder.model.WargearDescription;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Transient;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 @DiscriminatorValue("max_per_model_count")
@@ -18,9 +20,8 @@ public class MaxPerModelCountReq extends AbstractRequirement {
 	@Column
 	private int rate;
 	
-//	@ManyToOne(fetch = FetchType.LAZY)
-//	@JoinColumn(name = "count_model_id")
-	@Transient
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "count_model_id")
 	private ModelDescription model;
 	
 	private final String type = "max_per_model_count";

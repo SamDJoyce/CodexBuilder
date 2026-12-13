@@ -164,6 +164,11 @@ public class UnitDAO implements UnitRepository {
         // Initialize Unit Types.
         unit.getTypes().size();
 
+        // Initialize the default growth Model.
+        if (unit.getModelToAdd() != null) {
+            initializeModel(unit.getModelToAdd());
+        }
+        
         // Initialize Option Groups.
         unit.getOptions().size();
 
@@ -221,6 +226,8 @@ public class UnitDAO implements UnitRepository {
 
         model.getGear().forEach(Hibernate::initialize);
 
+        
+        
         // Initialize Model Option Groups.
         model.getOptions().size();
 

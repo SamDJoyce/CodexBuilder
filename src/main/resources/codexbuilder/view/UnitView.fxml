@@ -60,6 +60,12 @@
                 </VBox>
 
             </HBox>
+            
+            <Label text="Model Added When Unit Size Increases"/>
+
+			<ComboBox fx:id="modelToAddComboBox"
+			          promptText="Select the default growth model"
+			          maxWidth="Infinity"/>
 
             <Label text="Unit Role"/>
 

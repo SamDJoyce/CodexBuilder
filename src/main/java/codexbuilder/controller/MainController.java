@@ -30,6 +30,7 @@ import codexbuilder.viewmodel.RequirementViewModel;
 import codexbuilder.viewmodel.StatLineViewModel;
 import codexbuilder.viewmodel.UnitViewModel;
 import codexbuilder.viewmodel.WargearViewModel;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 
 public class MainController {
@@ -133,7 +134,7 @@ public class MainController {
 
         requirementViewController.setReferenceData(
                 wargearViewModel.getWargearItems(),
-                Collections.emptyList()
+                FXCollections.observableArrayList()
         );
     }
     
@@ -221,7 +222,14 @@ public class MainController {
         );
 
         // Connect the ViewModel to the Model controller.
+        // This also loads the existing Models.
         modelViewController.setViewModel(modelViewModel);
+
+        // Refresh Requirement reference data now that Models are loaded.
+        requirementViewController.setReferenceData(
+                wargearViewModel.getWargearItems(),
+                modelViewModel.getModels()
+        );
     }
     
     /**

@@ -38,6 +38,9 @@ class UnitViewModelTest {
 
     @Mock
     private ModelDescription marine;
+    
+    @Mock 
+    private ModelDescription terminator;
 
     @Mock
     private ModelDescription sergeant;
@@ -293,7 +296,7 @@ class UnitViewModelTest {
     void addModel_AddsSelectedModel() {
 
         // Arrange
-        viewModel.getModelToAdd().set(marine);
+        viewModel.getModelSelection().set(marine);
 
         // Act
         viewModel.addModel();
@@ -302,25 +305,25 @@ class UnitViewModelTest {
         assertEquals(1, viewModel.getModels().size());
         assertSame(marine, viewModel.getModels().get(0));
 
-        assertNull(viewModel.getModelToAdd().get());
+        assertNull(viewModel.getModelSelection().get());
     }
 
     @Test
     void addModel_AllowsMultipleInstancesOfSameModel() {
 
         // Arrange
-        viewModel.getModelToAdd().set(marine);
+        viewModel.getModelSelection().set(marine);
 
         // Act
         viewModel.addModel();
 
-        viewModel.getModelToAdd().set(marine);
+        viewModel.getModelSelection().set(marine);
         viewModel.addModel();
 
-        viewModel.getModelToAdd().set(marine);
+        viewModel.getModelSelection().set(marine);
         viewModel.addModel();
 
-        viewModel.getModelToAdd().set(marine);
+        viewModel.getModelSelection().set(marine);
         viewModel.addModel();
 
         // Assert
@@ -341,7 +344,7 @@ class UnitViewModelTest {
     }
 
     @Test
-    void addModel_ClearsModelToAddAfterAdding() {
+    void addModel_ClearsModelSelectionAfterAdding() {
 
         // Arrange
         viewModel.getModelToAdd().set(marine);
@@ -350,7 +353,7 @@ class UnitViewModelTest {
         viewModel.addModel();
 
         // Assert
-        assertNull(viewModel.getModelToAdd().get());
+        assertNull(viewModel.getModelSelection().get());
     }
 
     @Test
@@ -384,6 +387,23 @@ class UnitViewModelTest {
 
         // Assert
         assertEquals(1, viewModel.getModels().size());
+    }
+    
+    @Test
+    void addModel_DoesNotClearDefaultGrowthModel() {
+
+        // Arrange
+        viewModel.getModelToAdd().set(terminator);
+        viewModel.getModelSelection().set(marine);
+
+        // Act
+        viewModel.addModel();
+
+        // Assert
+        assertEquals(1, viewModel.getModels().size());
+        assertSame(marine, viewModel.getModels().get(0));
+
+        assertSame(terminator, viewModel.getModelToAdd().get());
     }
 
     // --------------------------------------------------
