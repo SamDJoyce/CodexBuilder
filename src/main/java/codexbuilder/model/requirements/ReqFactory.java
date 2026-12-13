@@ -98,10 +98,10 @@ public class ReqFactory {
 	}
 	
 	public static MustStartWithGearReq mustStartWithGear(
-			String name,
-			WargearDescription requiredGear
+	        String name,
+	        WargearDescription requiredGear
 	){
-		return new MustStartWithGearReq(name);
+	    return new MustStartWithGearReq(name, requiredGear);
 	}
 	
 	public static CannotHaveGearReq cannotHaveGear(
