@@ -202,12 +202,14 @@ public class RequirementViewModel {
 
 	    reqRepo.delete(req);
 
-	    requirements.removeIf(
-	            existingReq ->
-	                    existingReq.getId().equals(req.getId())
+	    // Remove the deleted Requirement from the observable list.
+	    requirements.removeIf(existingReq ->
+	            existingReq == req
+	            || (req.getId() != null
+	                && req.getId().equals(existingReq.getId()))
 	    );
 
-	    // Set selection to null
+	    // Clear the current selection and form fields.
 	    selectRequirement(null);
 	}
 	

@@ -383,10 +383,7 @@ public class UnitController {
 
         	viewModel.addModel();
 
-            viewModel.addModel();
-
-            availableModelsComboBox.getSelectionModel()
-                    .clearSelection();
+        	availableModelsComboBox.setValue(null);
 
         } catch (RuntimeException e) {
 
