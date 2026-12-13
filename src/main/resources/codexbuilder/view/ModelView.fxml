@@ -19,10 +19,14 @@
     <items>
         <VBox spacing="8" prefWidth="220">
 
-            <Label text="Existing Models"/>
+            <Label
+                text="Existing Models"
+                labelFor="$existingModelsListView"/>
 
-            <ListView fx:id="existingModelsListView"
-                      VBox.vgrow="ALWAYS"/>
+            <ListView
+                fx:id="existingModelsListView"
+                accessibleHelp="Select an existing model to view or edit its details."
+                VBox.vgrow="ALWAYS"/>
 
         </VBox>
 
@@ -33,52 +37,89 @@
 
             <Separator/>
 
-            <Label text="Name"/>
-            <TextField fx:id="modelNameField"
-                       promptText="Enter model name"/>
+            <Label
+                text="Name"
+                labelFor="$modelNameField"/>
 
-            <Label text="Base Points"/>
-            <TextField fx:id="basePointsField"
-                       promptText="Enter base points"/>
+            <TextField
+                fx:id="modelNameField"
+                promptText="Enter model name"/>
 
-            <Separator/>
+            <Label
+                text="Base Points"
+                labelFor="$basePointsField"/>
 
-            <Label text="StatLine"/>
-            <ListView fx:id="statLineListView"
-                      prefHeight="100"
-                      maxHeight="100"/>
-
-            <Label text="Unit Types (select multiple)"/>
-            <ListView fx:id="unitTypesListView"
-                      prefHeight="110"
-                      maxHeight="110"/>
-
-            <Label text="Default Wargear (select multiple)"/>
-            <ListView fx:id="defaultGearListView"
-                      prefHeight="110"
-                      maxHeight="110"/>
-
-            <Label text="Option Groups (select multiple)"/>
-            <ListView fx:id="optionGroupsListView"
-                      prefHeight="110"
-                      maxHeight="110"/>
+            <TextField
+                fx:id="basePointsField"
+                promptText="Enter base points"/>
 
             <Separator/>
 
-            <Label fx:id="errorLabel"
-                   text=""
-                   wrapText="true"/>
+            <Label
+                text="StatLine"
+                labelFor="$statLineListView"/>
 
+            <ListView
+                fx:id="statLineListView"
+                accessibleHelp="Select the StatLine associated with this model."
+                prefHeight="100"
+                maxHeight="100"/>
+
+            <Label
+                text="Unit Types (select multiple)"
+                labelFor="$unitTypesListView"/>
+
+            <ListView
+                fx:id="unitTypesListView"
+                accessibleHelp="Select one or more unit types that this model belongs to."
+                prefHeight="110"
+                maxHeight="110"/>
+
+            <Label
+                text="Default Wargear (select multiple)"
+                labelFor="$defaultGearListView"/>
+
+            <ListView
+                fx:id="defaultGearListView"
+                accessibleHelp="Select one or more items of default wargear for this model."
+                prefHeight="110"
+                maxHeight="110"/>
+
+            <Label
+                text="Option Groups (select multiple)"
+                labelFor="$optionGroupsListView"/>
+
+            <ListView
+                fx:id="optionGroupsListView"
+                accessibleHelp="Select one or more option groups associated with this model."
+                prefHeight="110"
+                maxHeight="110"/>
+
+            <Separator/>
+
+            <!-- Validation Feedback -->
+            <Label
+                fx:id="errorLabel"
+                text=""
+                accessibleHelp="Displays model validation messages."
+                wrapText="true"/>
+
+            <!-- Actions -->
             <HBox spacing="8">
-                <Button text="New"
-                        onAction="#handleNew"/>
 
-                <Button text="Save Model"
-                        onAction="#handleSave"/>
+                <Button
+                    text="New Model"
+                    onAction="#handleNew"/>
 
-                <Button fx:id="deleteModelButton"
-                        text="Delete"
-                        onAction="#handleDelete"/>
+                <Button
+                    text="Save Model"
+                    onAction="#handleSave"/>
+
+                <Button
+                    fx:id="deleteModelButton"
+                    text="Delete Model"
+                    onAction="#handleDelete"/>
+
             </HBox>
 
         </VBox>

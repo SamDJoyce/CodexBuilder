@@ -32,15 +32,19 @@
 
             <!-- Existing StatLines -->
             <VBox minWidth="160.0" prefWidth="200.0" spacing="8.0">
+
                 <Label
                     id="existing-statlines-label"
                     style="-fx-font-weight: bold;"
-                    text="Existing StatLines"/>
+                    text="Existing StatLines"
+                    labelFor="$existingStatLinesListView"/>
 
                 <ListView
                     id="existing-statlines-listview"
                     fx:id="existingStatLinesListView"
+                    accessibleHelp="Select an existing StatLine to view or edit its characteristics."
                     VBox.vgrow="ALWAYS"/>
+
             </VBox>
 
             <!-- StatLine Details -->
@@ -53,6 +57,7 @@
 
                 <Separator/>
 
+                <!-- Basic Properties -->
                 <GridPane hgap="12.0" vgap="12.0">
                     <columnConstraints>
                         <ColumnConstraints minWidth="100.0"/>
@@ -61,18 +66,20 @@
 
                     <Label
                         text="Name"
+                        labelFor="$statLineNameField"
                         GridPane.columnIndex="0"
                         GridPane.rowIndex="0"/>
 
                     <TextField
                         id="statline-name-field"
                         fx:id="statLineNameField"
-                        promptText="Enter stat line name"
+                        promptText="Enter StatLine name"
                         GridPane.columnIndex="1"
                         GridPane.rowIndex="0"/>
 
                     <Label
                         text="New StatLine Type"
+                        labelFor="$statLineTypeComboBox"
                         GridPane.columnIndex="0"
                         GridPane.rowIndex="1"/>
 
@@ -83,6 +90,7 @@
                         promptText="Select a type"
                         GridPane.columnIndex="1"
                         GridPane.rowIndex="1"/>
+
                 </GridPane>
 
                 <Separator/>
@@ -101,35 +109,103 @@
                         text="Infantry"/>
 
                     <GridPane hgap="8.0" vgap="8.0">
+
                         <columnConstraints>
                             <ColumnConstraints hgrow="ALWAYS"/>
                             <ColumnConstraints hgrow="ALWAYS"/>
                             <ColumnConstraints hgrow="ALWAYS"/>
                         </columnConstraints>
 
-                        <Label text="WS" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                        <Label text="BS" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-                        <Label text="S" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <Label text="WS (Weapon Skill)"
+                               labelFor="$wsField"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="0"/>
 
-                        <TextField fx:id="wsField" promptText="WS" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                        <TextField fx:id="bsField" promptText="BS" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-                        <TextField fx:id="sField" promptText="S" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                        <Label text="BS (Ballistic Skill)"
+                               labelFor="$bsField"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="0"/>
 
-                        <Label text="T" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                        <Label text="W" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-                        <Label text="I" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                        <Label text="S (Strength)"
+                               labelFor="$sField"
+                               GridPane.columnIndex="2"
+                               GridPane.rowIndex="0"/>
 
-                        <TextField fx:id="tField" promptText="T" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-                        <TextField fx:id="wField" promptText="W" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-                        <TextField fx:id="iField" promptText="I" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                        <TextField fx:id="wsField"
+                                   promptText="WS"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="1"/>
 
-                        <Label text="A" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
-                        <Label text="Ld" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-                        <Label text="Sv" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+                        <TextField fx:id="bsField"
+                                   promptText="BS"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="1"/>
 
-                        <TextField fx:id="aField" promptText="A" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
-                        <TextField fx:id="ldField" promptText="Ld" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
-                        <TextField fx:id="svField" promptText="Sv" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
+                        <TextField fx:id="sField"
+                                   promptText="S"
+                                   GridPane.columnIndex="2"
+                                   GridPane.rowIndex="1"/>
+
+                        <Label text="T (Toughness)"
+                               labelFor="$tField"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="2"/>
+
+                        <Label text="W (Wounds)"
+                               labelFor="$wField"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="2"/>
+
+                        <Label text="I (Initiative)"
+                               labelFor="$iField"
+                               GridPane.columnIndex="2"
+                               GridPane.rowIndex="2"/>
+
+                        <TextField fx:id="tField"
+                                   promptText="T"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="3"/>
+
+                        <TextField fx:id="wField"
+                                   promptText="W"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="3"/>
+
+                        <TextField fx:id="iField"
+                                   promptText="I"
+                                   GridPane.columnIndex="2"
+                                   GridPane.rowIndex="3"/>
+
+                        <Label text="A (Attacks)"
+                               labelFor="$aField"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="4"/>
+
+                        <Label text="Ld (Leadership)"
+                               labelFor="$ldField"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="4"/>
+
+                        <Label text="Sv (Save)"
+                               labelFor="$svField"
+                               GridPane.columnIndex="2"
+                               GridPane.rowIndex="4"/>
+
+                        <TextField fx:id="aField"
+                                   promptText="A"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="5"/>
+
+                        <TextField fx:id="ldField"
+                                   promptText="Ld"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="5"/>
+
+                        <TextField fx:id="svField"
+                                   promptText="Sv"
+                                   GridPane.columnIndex="2"
+                                   GridPane.rowIndex="5"/>
+
                     </GridPane>
                 </VBox>
 
@@ -145,22 +221,53 @@
                         text="Vehicle"/>
 
                     <GridPane hgap="8.0" vgap="8.0">
+
                         <columnConstraints>
                             <ColumnConstraints hgrow="ALWAYS"/>
                             <ColumnConstraints hgrow="ALWAYS"/>
                             <ColumnConstraints hgrow="ALWAYS"/>
                         </columnConstraints>
 
-                        <Label text="BS" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                        <Label text="Front" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-                        <Label text="Side" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <Label text="BS (Ballistic Skill)"
+                               labelFor="$vehicleBsField"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="0"/>
 
-                        <TextField fx:id="vehicleBsField" promptText="BS" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                        <TextField fx:id="frontField" promptText="Front" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-                        <TextField fx:id="sideField" promptText="Side" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                        <Label text="Front Armour"
+                               labelFor="$frontField"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="0"/>
 
-                        <Label text="Rear" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                        <TextField fx:id="rearField" promptText="Rear" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                        <Label text="Side Armour"
+                               labelFor="$sideField"
+                               GridPane.columnIndex="2"
+                               GridPane.rowIndex="0"/>
+
+                        <TextField fx:id="vehicleBsField"
+                                   promptText="BS"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="1"/>
+
+                        <TextField fx:id="frontField"
+                                   promptText="Front"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="1"/>
+
+                        <TextField fx:id="sideField"
+                                   promptText="Side"
+                                   GridPane.columnIndex="2"
+                                   GridPane.rowIndex="1"/>
+
+                        <Label text="Rear Armour"
+                               labelFor="$rearField"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="2"/>
+
+                        <TextField fx:id="rearField"
+                                   promptText="Rear"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="3"/>
+
                     </GridPane>
                 </VBox>
 
@@ -176,50 +283,114 @@
                         text="Walker"/>
 
                     <GridPane hgap="8.0" vgap="8.0">
+
                         <columnConstraints>
                             <ColumnConstraints hgrow="ALWAYS"/>
                             <ColumnConstraints hgrow="ALWAYS"/>
                             <ColumnConstraints hgrow="ALWAYS"/>
                         </columnConstraints>
 
-                        <Label text="WS" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                        <Label text="BS" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-                        <Label text="S" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <Label text="WS (Weapon Skill)"
+                               labelFor="$walkerWsField"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="0"/>
 
-                        <TextField fx:id="walkerWsField" promptText="WS" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                        <TextField fx:id="walkerBsField" promptText="BS" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-                        <TextField fx:id="walkerSField" promptText="S" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                        <Label text="BS (Ballistic Skill)"
+                               labelFor="$walkerBsField"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="0"/>
 
-                        <Label text="I" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                        <Label text="A" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-                        <Label text="Front" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                        <Label text="S (Strength)"
+                               labelFor="$walkerSField"
+                               GridPane.columnIndex="2"
+                               GridPane.rowIndex="0"/>
 
-                        <TextField fx:id="walkerIField" promptText="I" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-                        <TextField fx:id="walkerAField" promptText="A" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-                        <TextField fx:id="walkerFrontField" promptText="Front" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                        <TextField fx:id="walkerWsField"
+                                   promptText="WS"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="1"/>
 
-                        <Label text="Side" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
-                        <Label text="Rear" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                        <TextField fx:id="walkerBsField"
+                                   promptText="BS"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="1"/>
 
-                        <TextField fx:id="walkerSideField" promptText="Side" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
-                        <TextField fx:id="walkerRearField" promptText="Rear" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                        <TextField fx:id="walkerSField"
+                                   promptText="S"
+                                   GridPane.columnIndex="2"
+                                   GridPane.rowIndex="1"/>
+
+                        <Label text="I (Initiative)"
+                               labelFor="$walkerIField"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="2"/>
+
+                        <Label text="A (Attacks)"
+                               labelFor="$walkerAField"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="2"/>
+
+                        <Label text="Front Armour"
+                               labelFor="$walkerFrontField"
+                               GridPane.columnIndex="2"
+                               GridPane.rowIndex="2"/>
+
+                        <TextField fx:id="walkerIField"
+                                   promptText="I"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="3"/>
+
+                        <TextField fx:id="walkerAField"
+                                   promptText="A"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="3"/>
+
+                        <TextField fx:id="walkerFrontField"
+                                   promptText="Front"
+                                   GridPane.columnIndex="2"
+                                   GridPane.rowIndex="3"/>
+
+                        <Label text="Side Armour"
+                               labelFor="$walkerSideField"
+                               GridPane.columnIndex="0"
+                               GridPane.rowIndex="4"/>
+
+                        <Label text="Rear Armour"
+                               labelFor="$walkerRearField"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="4"/>
+
+                        <TextField fx:id="walkerSideField"
+                                   promptText="Side"
+                                   GridPane.columnIndex="0"
+                                   GridPane.rowIndex="5"/>
+
+                        <TextField fx:id="walkerRearField"
+                                   promptText="Rear"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="5"/>
+
                     </GridPane>
                 </VBox>
 
+                <!-- Validation Feedback -->
                 <Label
                     id="error-label"
                     fx:id="errorLabel"
                     textFill="FIREBRICK"
-                    wrapText="true"/>
+                    wrapText="true"
+                    accessibleHelp="Displays validation messages for the StatLine."/>
 
                 <Region VBox.vgrow="ALWAYS"/>
 
+                <!-- Actions -->
                 <HBox spacing="8.0">
+
                     <Button
                         id="new-statline-button"
                         fx:id="newStatLineButton"
                         onAction="#handleNew"
-                        text="New"/>
+                        text="New StatLine"/>
 
                     <Button
                         id="save-statline-button"
@@ -232,7 +403,8 @@
                         id="delete-statline-button"
                         fx:id="deleteStatLineButton"
                         onAction="#handleDelete"
-                        text="Delete"/>
+                        text="Delete StatLine"/>
+
                 </HBox>
 
             </VBox>

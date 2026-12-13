@@ -15,17 +15,17 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox 
-	id="wargear-pane" 
-	prefHeight="400.0" 
-	prefWidth="640.0" 
-	spacing="12.0" 
-	xmlns="http://javafx.com/javafx/21" 
-	xmlns:fx="http://javafx.com/fxml/1" 
-	fx:controller="codexbuilder.controller.WargearController">
+<VBox
+    id="wargear-pane"
+    prefHeight="400.0"
+    prefWidth="640.0"
+    spacing="12.0"
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="codexbuilder.controller.WargearController">
 
     <padding>
-        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
     </padding>
 
     <SplitPane dividerPositions="0.3" VBox.vgrow="ALWAYS">
@@ -35,93 +35,105 @@
             <!-- Existing Wargear -->
             <VBox minWidth="160.0" prefWidth="200.0" spacing="8.0">
 
-                <Label 
-                	id="existing-wargear-label" 
-                	style="-fx-font-weight: bold;" 
-                	text="Existing Wargear" />
+                <Label
+                    id="existing-wargear-label"
+                    style="-fx-font-weight: bold;"
+                    text="Existing Wargear"/>
 
-                <ListView 
-                	id="existing-wargear-listview" 
-                	fx:id="existingWargearListView" 
-                	VBox.vgrow="ALWAYS" />
+                <ListView
+                    id="existing-wargear-listview"
+                    fx:id="existingWargearListView"
+                    accessibleHelp="Displays existing Wargear entries. Select an entry to view or edit its details."
+                    VBox.vgrow="ALWAYS"/>
 
             </VBox>
 
             <!-- Wargear Details -->
             <VBox minWidth="250.0" spacing="12.0">
 
-                <Label id="wargear-title-label" style="-fx-font-size: 16px;                               -fx-font-weight: bold;" text="Wargear Details" />
+                <Label
+                    id="wargear-title-label"
+                    style="-fx-font-size: 16px; -fx-font-weight: bold;"
+                    text="Wargear Details"/>
 
-                <Separator />
+                <Separator/>
 
                 <GridPane hgap="12.0" vgap="12.0">
 
                     <columnConstraints>
-                        <ColumnConstraints minWidth="80.0" />
-                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints minWidth="80.0"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
                     </columnConstraints>
 
-                    <Label 
-                    	id="wargear-name-label" 
-                    	text="Name" 
-                    	GridPane.columnIndex="0" 
-                    	GridPane.rowIndex="0" />
+                    <Label
+                        id="wargear-name-label"
+                        text="Name"
+                        GridPane.columnIndex="0"
+                        GridPane.rowIndex="0"/>
 
-                    <TextField 
-                    	id="wargear-name-field" 
-                    	fx:id="wargearNameField" 
-                    	promptText="Enter wargear name" 
-                    	GridPane.columnIndex="1" 
-                    	GridPane.rowIndex="0" />
+                    <TextField
+                        id="wargear-name-field"
+                        fx:id="wargearNameField"
+                        promptText="Enter wargear name"
+                        accessibleText="Wargear name"
+                        accessibleHelp="Enter the name of the Wargear entry."
+                        GridPane.columnIndex="1"
+                        GridPane.rowIndex="0"/>
 
-                    <Label 
-                    	id="wargear-type-label" 
-                    	text="Type" 
-                    	GridPane.columnIndex="0" 
-                    	GridPane.rowIndex="1" />
+                    <Label
+                        id="wargear-type-label"
+                        text="Type"
+                        GridPane.columnIndex="0"
+                        GridPane.rowIndex="1"/>
 
-                    <ComboBox 
-                    	id="wargear-type-combobox" 
-                    	fx:id="wargearTypeComboBox" 
-                    	maxWidth="Infinity" 
-                    	promptText="Select a type" 
-                    	GridPane.columnIndex="1" 
-                    	GridPane.rowIndex="1" />
-               <rowConstraints>
-                  <RowConstraints />
-                  <RowConstraints />
-               </rowConstraints>
+                    <ComboBox
+                        id="wargear-type-combobox"
+                        fx:id="wargearTypeComboBox"
+                        maxWidth="Infinity"
+                        promptText="Select a type"
+                        accessibleText="Wargear type"
+                        accessibleHelp="Select the type that applies to this Wargear entry."
+                        GridPane.columnIndex="1"
+                        GridPane.rowIndex="1"/>
+
+                    <rowConstraints>
+                        <RowConstraints/>
+                        <RowConstraints/>
+                    </rowConstraints>
 
                 </GridPane>
 
-                <Label 
-                	id="error-label" 
-                	fx:id="errorLabel" 
-                	textFill="FIREBRICK" 
-                	wrapText="true" />
+                <!-- Validation Feedback -->
+                <Label
+                    id="error-label"
+                    fx:id="errorLabel"
+                    textFill="FIREBRICK"
+                    wrapText="true"
+                    accessibleHelp="Displays validation or save error messages for the Wargear entry."/>
 
-                <Region VBox.vgrow="ALWAYS" />
+                <Region VBox.vgrow="ALWAYS"/>
 
+                <!-- Actions -->
                 <HBox spacing="8.0">
 
-                    <Button 
-                    	id="new-wargear-button" 
-                    	fx:id="newWargearButton" 
-                    	onAction="#handleNew" 
-                    	text="New" />
-
-                    <Button 
-                    	id="save-wargear-button" 
-                    	fx:id="saveWargearButton" 
-                    	defaultButton="true" 
-                    	onAction="#handleSave" 
-                    	text="Save Wargear" />
+                    <Button
+                        id="new-wargear-button"
+                        fx:id="newWargearButton"
+                        onAction="#handleNew"
+                        text="New Wargear"/>
 
                     <Button
-						id="delete-wargear-button" 
-						fx:id="deleteWargearButton" 
-						onAction="#handleDelete" 
-						text="Delete" />
+                        id="save-wargear-button"
+                        fx:id="saveWargearButton"
+                        defaultButton="true"
+                        onAction="#handleSave"
+                        text="Save Wargear"/>
+
+                    <Button
+                        id="delete-wargear-button"
+                        fx:id="deleteWargearButton"
+                        onAction="#handleDelete"
+                        text="Delete Wargear"/>
 
                 </HBox>
 

@@ -30,19 +30,24 @@
 
             <!-- Existing Effects -->
             <VBox minWidth="160.0" prefWidth="200.0" spacing="8.0">
+
                 <Label
                     id="existing-effects-label"
                     style="-fx-font-weight: bold;"
-                    text="Existing Effects"/>
+                    text="Existing Effects"
+                    labelFor="$existingEffectsListView"/>
 
                 <ListView
                     id="existing-effects-listview"
                     fx:id="existingEffectsListView"
+                    accessibleHelp="Select an effect to view or edit its details."
                     VBox.vgrow="ALWAYS"/>
+
             </VBox>
 
             <!-- Effect Details -->
             <VBox minWidth="300.0" spacing="12.0">
+
                 <Label
                     id="effect-title-label"
                     style="-fx-font-size: 16px; -fx-font-weight: bold;"
@@ -54,7 +59,11 @@
                 <VBox spacing="8.0">
 
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
-                        <Label minWidth="120.0" text="Name"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Name"
+                            labelFor="$effectNameField"/>
+
                         <TextField
                             id="effect-name-field"
                             fx:id="effectNameField"
@@ -63,7 +72,11 @@
                     </HBox>
 
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
-                        <Label minWidth="120.0" text="Effect Type"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Effect Type"
+                            labelFor="$effectTypeComboBox"/>
+
                         <ComboBox
                             id="effect-type-combobox"
                             fx:id="effectTypeComboBox"
@@ -92,7 +105,10 @@
                         visible="false"
                         managed="false">
 
-                        <Label minWidth="120.0" text="Gear"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Gear"
+                            labelFor="$gearComboBox"/>
 
                         <ComboBox
                             id="effect-gear-combobox"
@@ -110,7 +126,10 @@
                         visible="false"
                         managed="false">
 
-                        <Label minWidth="120.0" text="Points per Model"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Points per Model"
+                            labelFor="$pointsPerModelField"/>
 
                         <TextField
                             id="effect-points-per-model-field"
@@ -127,7 +146,10 @@
                         visible="false"
                         managed="false">
 
-                        <Label minWidth="120.0" text="Model"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Model"
+                            labelFor="$modelComboBox"/>
 
                         <ComboBox
                             id="effect-model-combobox"
@@ -145,7 +167,10 @@
                         visible="false"
                         managed="false">
 
-                        <Label minWidth="120.0" text="Unit Type"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Unit Type"
+                            labelFor="$unitTypeComboBox"/>
 
                         <ComboBox
                             id="effect-unit-type-combobox"
@@ -163,7 +188,10 @@
                         visible="false"
                         managed="false">
 
-                        <Label minWidth="120.0" text="New Name"/>
+                        <Label
+                            minWidth="120.0"
+                            text="New Name"
+                            labelFor="$newNameField"/>
 
                         <TextField
                             id="effect-new-name-field"
@@ -180,7 +208,10 @@
                         visible="false"
                         managed="false">
 
-                        <Label minWidth="120.0" text="Stat"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Stat"
+                            labelFor="$statField"/>
 
                         <TextField
                             id="effect-stat-field"
@@ -197,7 +228,10 @@
                         visible="false"
                         managed="false">
 
-                        <Label minWidth="120.0" text="Modifier"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Modifier"
+                            labelFor="$modifierField"/>
 
                         <TextField
                             id="effect-modifier-field"
@@ -214,7 +248,10 @@
                         visible="false"
                         managed="false">
 
-                        <Label minWidth="120.0" text="Remove Gear"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Remove Gear"
+                            labelFor="$removeComboBox"/>
 
                         <ComboBox
                             id="effect-remove-combobox"
@@ -232,7 +269,10 @@
                         visible="false"
                         managed="false">
 
-                        <Label minWidth="120.0" text="Add Gear"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Add Gear"
+                            labelFor="$addComboBox"/>
 
                         <ComboBox
                             id="effect-add-combobox"
@@ -250,7 +290,10 @@
                         visible="false"
                         managed="false">
 
-                        <Label minWidth="120.0" text="New Model"/>
+                        <Label
+                            minWidth="120.0"
+                            text="New Model"
+                            labelFor="$newModelComboBox"/>
 
                         <ComboBox
                             id="effect-new-model-combobox"
@@ -268,7 +311,10 @@
                         visible="false"
                         managed="false">
 
-                        <Label minWidth="120.0" text="Old Model"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Old Model"
+                            labelFor="$oldModelComboBox"/>
 
                         <ComboBox
                             id="effect-old-model-combobox"
@@ -296,7 +342,7 @@
                         id="new-effect-button"
                         fx:id="newEffectButton"
                         onAction="#handleNew"
-                        text="New"/>
+                        text="New Effect"/>
 
                     <Button
                         id="save-effect-button"
@@ -309,7 +355,7 @@
                         id="delete-effect-button"
                         fx:id="deleteEffectButton"
                         onAction="#handleDelete"
-                        text="Delete"/>
+                        text="Delete Effect"/>
 
                 </HBox>
 

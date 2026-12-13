@@ -31,6 +31,20 @@ public class WargearController {
 
     private WargearViewModel viewModel;
 
+    @FXML
+    public void initialize() {
+
+        // Associate visible labels with their controls.
+        ((Label) wargearNameField.getParent()
+                .lookup("#wargear-name-label"))
+                .setLabelFor(wargearNameField);
+
+        ((Label) wargearTypeComboBox.getParent()
+                .lookup("#wargear-type-label"))
+                .setLabelFor(wargearTypeComboBox);
+
+    }
+    
     /**
      * Connects the controller to its ViewModel.
      */

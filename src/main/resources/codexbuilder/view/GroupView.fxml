@@ -32,10 +32,12 @@
 
                 <Label
                     style="-fx-font-weight: bold;"
-                    text="Existing Groups"/>
+                    text="Existing Groups"
+                    labelFor="$existingGroupListView"/>
 
                 <ListView
                     fx:id="existingGroupListView"
+                    accessibleHelp="Select an existing group to view or edit its details."
                     VBox.vgrow="ALWAYS"/>
 
             </VBox>
@@ -53,7 +55,10 @@
                 <VBox spacing="8.0">
 
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
-                        <Label minWidth="120.0" text="Name"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Name"
+                            labelFor="$groupNameField"/>
 
                         <TextField
                             fx:id="groupNameField"
@@ -62,20 +67,26 @@
                     </HBox>
 
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
-                        <Label minWidth="120.0" text="Minimum selections"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Minimum selections"
+                            labelFor="$minSelectionsField"/>
 
                         <TextField
                             fx:id="minSelectionsField"
-                            promptText="Minimum"
+                            promptText="Enter minimum selections"
                             HBox.hgrow="ALWAYS"/>
                     </HBox>
 
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
-                        <Label minWidth="120.0" text="Maximum selections"/>
+                        <Label
+                            minWidth="120.0"
+                            text="Maximum selections"
+                            labelFor="$maxSelectionsField"/>
 
                         <TextField
                             fx:id="maxSelectionsField"
-                            promptText="Maximum"
+                            promptText="Enter maximum selections"
                             HBox.hgrow="ALWAYS"/>
                     </HBox>
 
@@ -88,7 +99,8 @@
 
                     <Label
                         style="-fx-font-weight: bold;"
-                        text="Requirements"/>
+                        text="Requirements"
+                        labelFor="$groupRequirementsListView"/>
 
                     <Label
                         style="-fx-font-size: 11px;"
@@ -96,6 +108,7 @@
 
                     <ListView
                         fx:id="groupRequirementsListView"
+                        accessibleHelp="Select the requirements that apply to this group. Multiple requirements may be selected."
                         prefHeight="120.0"
                         VBox.vgrow="ALWAYS"/>
 
@@ -108,7 +121,8 @@
 
                     <Label
                         style="-fx-font-weight: bold;"
-                        text="Options"/>
+                        text="Options"
+                        labelFor="$groupOptionsListView"/>
 
                     <Label
                         style="-fx-font-size: 11px;"
@@ -116,6 +130,7 @@
 
                     <ListView
                         fx:id="groupOptionsListView"
+                        accessibleHelp="Select all options that belong to this group. Multiple options may be selected."
                         prefHeight="120.0"
                         VBox.vgrow="ALWAYS"/>
 
@@ -134,7 +149,7 @@
 
                     <Button
                         onAction="#handleNew"
-                        text="New"/>
+                        text="New Group"/>
 
                     <Button
                         defaultButton="true"
@@ -143,7 +158,7 @@
 
                     <Button
                         onAction="#handleDelete"
-                        text="Delete"/>
+                        text="Delete Group"/>
 
                 </HBox>
 

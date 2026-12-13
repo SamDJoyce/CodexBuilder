@@ -30,19 +30,24 @@
 
             <!-- Existing Requirements -->
             <VBox minWidth="160.0" prefWidth="200.0" spacing="8.0">
+
                 <Label
                     id="existing-requirements-label"
                     style="-fx-font-weight: bold;"
-                    text="Existing Requirements"/>
+                    text="Existing Requirements"
+                    labelFor="$existingRequirementsListView"/>
 
                 <ListView
                     id="existing-requirements-listview"
                     fx:id="existingRequirementsListView"
+                    accessibleHelp="Select an existing requirement to view or edit its details."
                     VBox.vgrow="ALWAYS"/>
+
             </VBox>
 
             <!-- Requirement Details -->
             <VBox minWidth="300.0" spacing="12.0">
+
                 <Label
                     id="requirement-title-label"
                     style="-fx-font-size: 16px; -fx-font-weight: bold;"
@@ -52,17 +57,29 @@
 
                 <!-- Common Requirement Properties -->
                 <VBox spacing="8.0">
+
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
-                        <Label minWidth="120.0" text="Name"/>
+
+                        <Label
+                            minWidth="120.0"
+                            text="Name"
+                            labelFor="$requirementNameField"/>
+
                         <TextField
                             id="requirement-name-field"
                             fx:id="requirementNameField"
                             promptText="Enter requirement name"
                             HBox.hgrow="ALWAYS"/>
+
                     </HBox>
 
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
-                        <Label minWidth="120.0" text="Requirement Type"/>
+
+                        <Label
+                            minWidth="120.0"
+                            text="Requirement Type"
+                            labelFor="$requirementTypeComboBox"/>
+
                         <ComboBox
                             id="requirement-type-combobox"
                             fx:id="requirementTypeComboBox"
@@ -70,7 +87,9 @@
                             promptText="Select a requirement type"
                             onAction="#handleRequirementTypeChanged"
                             HBox.hgrow="ALWAYS"/>
+
                     </HBox>
+
                 </VBox>
 
                 <Separator/>
@@ -79,7 +98,7 @@
                     style="-fx-font-weight: bold;"
                     text="Requirement Parameters"/>
 
-                <!-- The controller displays the rows relevant to the selected subtype. -->
+                <!-- The controller displays rows relevant to the selected subtype. -->
                 <VBox spacing="10.0">
 
                     <!-- ArmouryPointsLimitReq: int limit -->
@@ -89,12 +108,18 @@
                         spacing="12.0"
                         visible="false"
                         managed="false">
-                        <Label minWidth="120.0" text="Points Limit"/>
+
+                        <Label
+                            minWidth="120.0"
+                            text="Points Limit"
+                            labelFor="$limitField"/>
+
                         <TextField
                             id="requirement-limit-field"
                             fx:id="limitField"
                             promptText="Enter points limit"
                             HBox.hgrow="ALWAYS"/>
+
                     </HBox>
 
                     <!-- CannotHaveGearReq: WargearDescription blockingGear -->
@@ -104,13 +129,19 @@
                         spacing="12.0"
                         visible="false"
                         managed="false">
-                        <Label minWidth="120.0" text="Blocking Gear"/>
+
+                        <Label
+                            minWidth="120.0"
+                            text="Blocking Gear"
+                            labelFor="$blockingGearComboBox"/>
+
                         <ComboBox
                             id="blocking-gear-combobox"
                             fx:id="blockingGearComboBox"
                             maxWidth="Infinity"
                             promptText="Select blocking gear"
                             HBox.hgrow="ALWAYS"/>
+
                     </HBox>
 
                     <!-- MaxPerModelCountReq: int rate, ModelDescription model -->
@@ -120,12 +151,18 @@
                         spacing="12.0"
                         visible="false"
                         managed="false">
-                        <Label minWidth="120.0" text="Rate"/>
+
+                        <Label
+                            minWidth="120.0"
+                            text="Rate"
+                            labelFor="$rateField"/>
+
                         <TextField
                             id="requirement-rate-field"
                             fx:id="rateField"
                             promptText="Enter rate"
                             HBox.hgrow="ALWAYS"/>
+
                     </HBox>
 
                     <HBox
@@ -134,13 +171,19 @@
                         spacing="12.0"
                         visible="false"
                         managed="false">
-                        <Label minWidth="120.0" text="Model"/>
+
+                        <Label
+                            minWidth="120.0"
+                            text="Model"
+                            labelFor="$modelComboBox"/>
+
                         <ComboBox
                             id="requirement-model-combobox"
                             fx:id="modelComboBox"
                             maxWidth="Infinity"
                             promptText="Select a model"
                             HBox.hgrow="ALWAYS"/>
+
                     </HBox>
 
                     <!-- MaxSelectionReq: int maxSelection -->
@@ -150,12 +193,18 @@
                         spacing="12.0"
                         visible="false"
                         managed="false">
-                        <Label minWidth="120.0" text="Maximum Selection"/>
+
+                        <Label
+                            minWidth="120.0"
+                            text="Maximum Selection"
+                            labelFor="$maxSelectionField"/>
+
                         <TextField
                             id="requirement-max-selection-field"
                             fx:id="maxSelectionField"
                             promptText="Enter maximum selection"
                             HBox.hgrow="ALWAYS"/>
+
                     </HBox>
 
                     <!-- ModelCountReq: int minimum, int maximum -->
@@ -165,17 +214,33 @@
                         spacing="8.0"
                         visible="false"
                         managed="false">
-                        <Label minWidth="120.0" text="Model Count"/>
+
+                        <Label
+                            minWidth="120.0"
+                            text="Model Count"/>
+
+                        <Label
+                            text="Minimum"
+                            labelFor="$minimumField"/>
+
                         <TextField
                             id="requirement-minimum-field"
                             fx:id="minimumField"
+                            accessibleHelp="Enter the minimum number of models."
                             promptText="Minimum"
                             HBox.hgrow="ALWAYS"/>
+
+                        <Label
+                            text="Maximum"
+                            labelFor="$maximumField"/>
+
                         <TextField
                             id="requirement-maximum-field"
                             fx:id="maximumField"
+                            accessibleHelp="Enter the maximum number of models."
                             promptText="Maximum"
                             HBox.hgrow="ALWAYS"/>
+
                     </HBox>
 
                     <!-- MustHaveGearReq / MustStartWithGearReq: WargearDescription requiredGear -->
@@ -185,13 +250,19 @@
                         spacing="12.0"
                         visible="false"
                         managed="false">
-                        <Label minWidth="120.0" text="Required Gear"/>
+
+                        <Label
+                            minWidth="120.0"
+                            text="Required Gear"
+                            labelFor="$requiredGearComboBox"/>
+
                         <ComboBox
                             id="required-gear-combobox"
                             fx:id="requiredGearComboBox"
                             maxWidth="Infinity"
                             promptText="Select required gear"
                             HBox.hgrow="ALWAYS"/>
+
                     </HBox>
 
                     <!-- MustHaveTypeReq: UnitType requiredType -->
@@ -201,31 +272,41 @@
                         spacing="12.0"
                         visible="false"
                         managed="false">
-                        <Label minWidth="120.0" text="Required Unit Type"/>
+
+                        <Label
+                            minWidth="120.0"
+                            text="Required Unit Type"
+                            labelFor="$requiredTypeComboBox"/>
+
                         <ComboBox
                             id="required-type-combobox"
                             fx:id="requiredTypeComboBox"
                             maxWidth="Infinity"
                             promptText="Select a unit type"
                             HBox.hgrow="ALWAYS"/>
+
                     </HBox>
 
                 </VBox>
 
+                <!-- Validation Feedback -->
                 <Label
                     id="requirement-error-label"
                     fx:id="errorLabel"
                     textFill="FIREBRICK"
-                    wrapText="true"/>
+                    wrapText="true"
+                    accessibleHelp="Displays validation messages for the requirement."/>
 
                 <Region VBox.vgrow="ALWAYS"/>
 
+                <!-- Actions -->
                 <HBox spacing="8.0">
+
                     <Button
                         id="new-requirement-button"
                         fx:id="newRequirementButton"
                         onAction="#handleNew"
-                        text="New"/>
+                        text="New Requirement"/>
 
                     <Button
                         id="save-requirement-button"
@@ -238,10 +319,12 @@
                         id="delete-requirement-button"
                         fx:id="deleteRequirementButton"
                         onAction="#handleDelete"
-                        text="Delete"/>
+                        text="Delete Requirement"/>
+
                 </HBox>
 
             </VBox>
+
         </items>
     </SplitPane>
 </VBox>

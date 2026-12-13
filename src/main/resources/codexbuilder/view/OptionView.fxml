@@ -33,11 +33,13 @@
                 <Label
                     id="existing-options-label"
                     style="-fx-font-weight: bold;"
-                    text="Existing Options"/>
+                    text="Existing Options"
+                    labelFor="$existingOptionListView"/>
 
                 <ListView
                     id="existing-options-listview"
                     fx:id="existingOptionListView"
+                    accessibleHelp="Select an existing option to view or edit its details."
                     VBox.vgrow="ALWAYS"/>
 
             </VBox>
@@ -57,7 +59,10 @@
 
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
 
-                        <Label minWidth="100.0" text="Name"/>
+                        <Label
+                            minWidth="100.0"
+                            text="Name"
+                            labelFor="$optionNameField"/>
 
                         <TextField
                             id="option-name-field"
@@ -69,7 +74,10 @@
 
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
 
-                        <Label minWidth="100.0" text="Points"/>
+                        <Label
+                            minWidth="100.0"
+                            text="Points"
+                            labelFor="$optionPointsField"/>
 
                         <TextField
                             id="option-points-field"
@@ -88,7 +96,8 @@
 
                     <Label
                         style="-fx-font-weight: bold;"
-                        text="Requirements"/>
+                        text="Requirements"
+                        labelFor="$optionRequirementsListView"/>
 
                     <Label
                         style="-fx-font-size: 11px;"
@@ -97,6 +106,7 @@
                     <ListView
                         id="option-requirements-listview"
                         fx:id="optionRequirementsListView"
+                        accessibleHelp="Select one or more requirements that apply to this option."
                         prefHeight="110.0"
                         VBox.vgrow="ALWAYS"/>
 
@@ -109,7 +119,8 @@
 
                     <Label
                         style="-fx-font-weight: bold;"
-                        text="Effects"/>
+                        text="Effects"
+                        labelFor="$optionEffectsListView"/>
 
                     <Label
                         style="-fx-font-size: 11px;"
@@ -118,6 +129,7 @@
                     <ListView
                         id="option-effects-listview"
                         fx:id="optionEffectsListView"
+                        accessibleHelp="Select one or more effects that apply to this option."
                         prefHeight="110.0"
                         VBox.vgrow="ALWAYS"/>
 
@@ -128,7 +140,8 @@
                     id="option-error-label"
                     fx:id="errorLabel"
                     textFill="FIREBRICK"
-                    wrapText="true"/>
+                    wrapText="true"
+                    accessibleHelp="Displays validation messages for the option."/>
 
                 <Region VBox.vgrow="ALWAYS"/>
 
@@ -138,7 +151,7 @@
                     <Button
                         id="new-option-button"
                         onAction="#handleNew"
-                        text="New"/>
+                        text="New Option"/>
 
                     <Button
                         id="save-option-button"
@@ -149,7 +162,7 @@
                     <Button
                         id="delete-option-button"
                         onAction="#handleDelete"
-                        text="Delete"/>
+                        text="Delete Option"/>
 
                 </HBox>
 
