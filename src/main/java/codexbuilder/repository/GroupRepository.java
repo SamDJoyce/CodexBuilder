@@ -36,4 +36,12 @@ public interface GroupRepository {
 	 */
 	void delete (OptionGroup group);
 	
+	
+	/**
+	 * Find all Models and Units that reference an OptionGroup.
+	 *
+	 * @param groupId ID of the OptionGroup being checked
+	 * @return descriptions of Models and Units using the OptionGroup
+	 */
+	List<String> findUsageDescriptions(Long groupId);
 }

@@ -315,6 +315,9 @@ public class EffectController {
     /**
      * Deletes the currently selected Effect.
      */
+    /**
+     * Deletes the currently selected Effect.
+     */
     @FXML
     private void handleDelete() {
 
@@ -322,11 +325,25 @@ public class EffectController {
             return;
         }
 
-        viewModel.deleteEffect();
+        viewModel.getValidationMessage().set("");
 
-        existingEffectsListView.getSelectionModel().clearSelection();
-        updateEffectRows();
-        
+        try {
+
+            viewModel.deleteEffect();
+
+            existingEffectsListView.getSelectionModel().clearSelection();
+            updateEffectRows();
+
+        } catch (IllegalStateException e) {
+
+            viewModel.getValidationMessage().set(e.getMessage());
+
+        } catch (RuntimeException e) {
+
+            viewModel.getValidationMessage().set(
+                    "Unable to delete Effect: " + e.getMessage()
+            );
+        }
     }
 
     /**

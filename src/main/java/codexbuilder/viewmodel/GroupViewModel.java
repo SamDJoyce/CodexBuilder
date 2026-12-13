@@ -1,6 +1,7 @@
 package codexbuilder.viewmodel;
 
 import java.util.HashSet;
+import java.util.List;
 
 import codexbuilder.model.options.OptionChoice;
 import codexbuilder.model.options.OptionGroup;
@@ -165,27 +166,44 @@ public class GroupViewModel {
 	    selectGroup(savedGroup);
 	}
 	
+	/**
+	 * Delete an existing OptionGroup.
+	 *
+	 * @return true if a group was deleted
+	 */
 	public boolean deleteGroup() {
-		OptionGroup group = selectedGroup.get();
-		
-		// Null check
-		if (group == null) {
-			return false;
-		}
-		
-		// Delete from DB
-		groupRepo.delete(group);
-		
-		groups.removeIf( existingGroup ->
-			existingGroup.getId().equals(group.getId())
-		);
-		
-		// Clear selection and form
-		selectGroup(null);
-		
-		validationMessage.set("");
-		
-		return true;
+
+	    OptionGroup group = selectedGroup.get();
+
+	    // Null check.
+	    if (group == null) {
+	        return false;
+	    }
+
+	    // Check whether this OptionGroup is referenced by Models or Units.
+	    List<String> usages =
+	            groupRepo.findUsageDescriptions(group.getId());
+
+	    if (!usages.isEmpty()) {
+	        throw new IllegalStateException(
+	                "Cannot delete. This Option Group is used in: "
+	                + String.join(", ", usages) + "."
+	        );
+	    }
+
+	    // Delete from DB.
+	    groupRepo.delete(group);
+
+	    groups.removeIf(existingGroup ->
+	            existingGroup.getId().equals(group.getId())
+	    );
+
+	    // Clear selection and form.
+	    selectGroup(null);
+
+	    validationMessage.set("");
+
+	    return true;
 	}
 	
 	private void clearFields() {

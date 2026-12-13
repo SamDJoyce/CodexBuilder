@@ -1,6 +1,8 @@
 
 package codexbuilder.viewmodel;
 
+import java.util.List;
+
 import codexbuilder.model.WargearDescription;
 import codexbuilder.model.WargearType;
 import codexbuilder.repository.WargearRepository;
@@ -132,17 +134,32 @@ public class WargearViewModel {
 
     // Delete the currently selected wargear record
     public void deleteWargear() {
-    	
+
         WargearDescription wargear = selectedWargear.get();
-        
+
         if (wargear == null) {
             return;
         }
-        
+
+        // Check whether this Wargear is referenced elsewhere.
+        List<String> usages =
+                repository.findUsageDescriptions(wargear.getId());
+
+        if (!usages.isEmpty()) {
+
+            throw new IllegalStateException(
+                    "Cannot delete. This Wargear is used in: "
+                    + String.join(", ", usages)
+                    + "."
+            );
+        }
+
+        // Delete only when no references exist.
         repository.delete(wargear);
-        
+
         wargearItems.removeIf(item ->
                 item.getId().equals(wargear.getId()));
+
         newWargear();
     }
 

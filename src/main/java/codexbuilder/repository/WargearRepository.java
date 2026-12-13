@@ -14,4 +14,6 @@ public interface WargearRepository {
 	WargearDescription save(WargearDescription wargear);
 	
 	void delete(WargearDescription wargear);
+	
+	List<String> findUsageDescriptions(Long wargearId);
 }

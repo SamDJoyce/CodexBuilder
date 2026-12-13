@@ -37,4 +37,12 @@ public interface ModelRepository {
      * @param model Model to delete
      */
     void delete(ModelDescription model);
+    
+    /**
+     * Find all Units that reference a Model.
+     *
+     * @param modelId ID of the Model being checked
+     * @return descriptions of Units using the Model
+     */
+    List<String> findUsageDescriptions(Long modelId);
 }

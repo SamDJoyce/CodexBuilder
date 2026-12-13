@@ -2,12 +2,12 @@
 package codexbuilder.viewmodel;
 
 import java.util.HashSet;
+import java.util.List;
 
 import codexbuilder.model.effects.AbstractEffect;
 import codexbuilder.model.options.OptionChoice;
 import codexbuilder.model.requirements.AbstractRequirement;
 import codexbuilder.repository.OptionRepository;
-
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -180,6 +180,17 @@ public class OptionViewModel {
 
         if (option == null) {
             return false;
+        }
+
+        // Check whether this OptionChoice is referenced by any OptionGroups.
+        List<String> usages =
+                optionRepo.findUsageDescriptions(option.getId());
+
+        if (!usages.isEmpty()) {
+            throw new IllegalStateException(
+                    "Cannot delete. This Option Choice is used in: "
+                    + String.join(", ", usages) + "."
+            );
         }
 
         optionRepo.delete(option);

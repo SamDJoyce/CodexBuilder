@@ -17,4 +17,6 @@ public interface EffectRepository {
 	
 	void initializeWargear(AbstractEffect effect);
 	
+	List<String> findUsageDescriptions(Long effectId);
+	
 }

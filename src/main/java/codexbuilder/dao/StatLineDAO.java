@@ -1,13 +1,16 @@
 
 package codexbuilder.dao;
 
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
 import codexbuilder.model.AbstractStatLine;
+import codexbuilder.model.ModelDescription;
 import codexbuilder.repository.StatLineRepository;
 
 public class StatLineDAO implements StatLineRepository{
@@ -98,5 +101,38 @@ public class StatLineDAO implements StatLineRepository{
 
             throw e;
         }
+    }
+    
+    /**
+     * Find all Models that reference a StatLine.
+     *
+     * @param statLineId ID of the StatLine being checked
+     * @return descriptions of Models using the StatLine
+     */
+    @Override
+    public List<String> findUsageDescriptions(Long statLineId) {
+
+        if (statLineId == null) {
+            return List.of();
+        }
+
+        Set<String> usages = new LinkedHashSet<>();
+
+        try (Session session = sessionFactory.openSession()) {
+
+            List<ModelDescription> models = session.createQuery(
+                    "FROM ModelDescription model "
+                    + "WHERE model.stats.id = :statLineId",
+                    ModelDescription.class
+            )
+            .setParameter("statLineId", statLineId)
+            .getResultList();
+
+            for (ModelDescription model : models) {
+                usages.add("Model " + model.getName());
+            }
+        }
+
+        return List.copyOf(usages);
     }
 }

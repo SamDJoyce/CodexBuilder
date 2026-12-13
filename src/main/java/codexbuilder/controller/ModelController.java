@@ -369,10 +369,15 @@ public class ModelController {
 
             updateSelectionsFromViewModel();
 
+        } catch (IllegalStateException e) {
+
+            viewModel.getValidationMessage().set(e.getMessage());
+
         } catch (RuntimeException e) {
 
             viewModel.getValidationMessage().set(
-                    "Unable to delete Model: " + e.getMessage());
+                    "Unable to delete Model: " + e.getMessage()
+            );
         }
     }
 

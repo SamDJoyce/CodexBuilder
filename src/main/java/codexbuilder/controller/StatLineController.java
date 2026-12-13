@@ -289,6 +289,7 @@ public class StatLineController {
 
         viewModel.newStatLine(selectedType.toLowerCase(Locale.ROOT));
     }
+    
     /**
      * Handle saving StatLines to the DB
      */
@@ -302,12 +303,29 @@ public class StatLineController {
             );
         }
     }
+
     /**
      * Handle deleting StatLines from the DB
      */
     @FXML
     private void handleDelete() {
-        viewModel.deleteStatLine();
-        existingStatLinesListView.getSelectionModel().clearSelection();
+
+        try {
+
+            viewModel.deleteStatLine();
+
+            existingStatLinesListView.getSelectionModel()
+                    .clearSelection();
+
+        } catch (IllegalStateException e) {
+
+            viewModel.validationMessageProperty().set(e.getMessage());
+
+        } catch (RuntimeException e) {
+
+            viewModel.validationMessageProperty().set(
+                    "Unable to delete StatLine: " + e.getMessage()
+            );
+        }
     }
 }

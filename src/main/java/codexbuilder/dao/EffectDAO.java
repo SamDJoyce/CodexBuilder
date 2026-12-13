@@ -139,18 +139,31 @@ public class EffectDAO implements EffectRepository{
 
     }
     
-    private void initializeModels(AbstractEffect effect) {
-//      ModelDescription model = effect.getModel();
-//      if (model != null) {
-//          Hibernate.initialize(model);
-//      }
-//	    ModelDescription newModel = effect.getNewModel();
-//	    if (newModel != null) {
-//	        Hibernate.initialize(newModel);
-//	    }
-//	    ModelDescription oldModel = effect.getOldModel();
-//	    if (oldModel != null) {
-//	        Hibernate.initialize(oldModel);
-//	    }
-    }
+	/**
+	 * Finds the Option Choices that reference an Effect.
+	 *
+	 * @param effectId ID of the Effect being checked
+	 * @return names of Option Choices using the Effect
+	 */
+	@Override
+	public List<String> findUsageDescriptions(Long effectId) {
+
+	    if (effectId == null) {
+	        return List.of();
+	    }
+
+	    try (Session session = sessionFactory.openSession()) {
+
+	        return session.createQuery(
+	                "SELECT DISTINCT choice.name "
+	                + "FROM OptionChoice choice "
+	                + "JOIN choice.effects effect "
+	                + "WHERE effect.id = :effectId "
+	                + "ORDER BY choice.name",
+	                String.class
+	        )
+	        .setParameter("effectId", effectId)
+	        .getResultList();
+	    }
+	}
 }

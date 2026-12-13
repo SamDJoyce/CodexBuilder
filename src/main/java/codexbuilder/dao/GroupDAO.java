@@ -1,12 +1,16 @@
 package codexbuilder.dao;
 
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.hibernate.Hibernate;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
+import codexbuilder.model.ModelDescription;
+import codexbuilder.model.UnitDescription;
 import codexbuilder.model.options.OptionGroup;
 import codexbuilder.repository.GroupRepository;
 
@@ -143,6 +147,56 @@ public class GroupDAO implements GroupRepository {
     	// Initialize the associated entities
     	group.getChoices().forEach(Hibernate::initialize);
     	group.getRequirements().forEach(Hibernate::initialize);
+    }
+    
+    
+    /**
+     * Find all Models and Units that reference an OptionGroup.
+     *
+     * @param groupId ID of the OptionGroup being checked
+     * @return descriptions of Models and Units using the OptionGroup
+     */
+    @Override
+    public List<String> findUsageDescriptions(Long groupId) {
+
+        if (groupId == null) {
+            return List.of();
+        }
+
+        Set<String> usages = new LinkedHashSet<>();
+
+        try (Session session = sessionFactory.openSession()) {
+
+            // Find Models referencing this OptionGroup.
+            List<ModelDescription> models = session.createQuery(
+                    "FROM ModelDescription model "
+                    + "JOIN model.options optionGroup "
+                    + "WHERE optionGroup.id = :groupId",
+                    ModelDescription.class
+            )
+            .setParameter("groupId", groupId)
+            .getResultList();
+
+            for (ModelDescription model : models) {
+                usages.add("Model " + model.getName());
+            }
+
+            // Find Units referencing this OptionGroup.
+            List<UnitDescription> units = session.createQuery(
+                    "FROM UnitDescription unit "
+                    + "JOIN unit.options optionGroup "
+                    + "WHERE optionGroup.id = :groupId",
+                    UnitDescription.class
+            )
+            .setParameter("groupId", groupId)
+            .getResultList();
+
+            for (UnitDescription unit : units) {
+                usages.add("Unit " + unit.getName());
+            }
+        }
+
+        return List.copyOf(usages);
     }
 	
 }

@@ -263,18 +263,36 @@ public class RequirementController {
 
     @FXML
     private void handleDelete() {
+
         if (viewModel == null) {
             return;
         }
 
         invalidNumericFields.clear();
         updatingControls = true;
+
         try {
+
             viewModel.deleteRequirement();
-            existingRequirementsListView.getSelectionModel().clearSelection();
+
+            existingRequirementsListView.getSelectionModel()
+                    .clearSelection();
+
+        } catch (IllegalStateException e) {
+
+            viewModel.validationMessageProperty().set(e.getMessage());
+
+        } catch (RuntimeException e) {
+
+            viewModel.validationMessageProperty().set(
+                    "Unable to delete Requirement: " + e.getMessage()
+            );
+
         } finally {
+
             updatingControls = false;
         }
+
         updateFormFromViewModel();
     }
 

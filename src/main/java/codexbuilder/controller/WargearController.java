@@ -113,6 +113,7 @@ public class WargearController {
      */
     @FXML
     private void handleDelete() {
+
         clearError();
 
         try {
@@ -121,7 +122,14 @@ public class WargearController {
             existingWargearListView.getSelectionModel()
                     .clearSelection();
 
+        } catch (IllegalStateException e) {
+
+            // Expected warning: Wargear is referenced elsewhere.
+            errorLabel.setText(e.getMessage());
+
         } catch (RuntimeException e) {
+
+            // Unexpected database or application error.
             errorLabel.setText(
                     "Unable to delete wargear: " + e.getMessage());
         }

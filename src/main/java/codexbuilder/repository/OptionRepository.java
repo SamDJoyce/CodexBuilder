@@ -37,4 +37,11 @@ public interface OptionRepository {
 	void delete(OptionChoice option);
 
 
+	/**
+	 * Find all OptionGroups that reference an OptionChoice.
+	 *
+	 * @param optionId ID of the OptionChoice being checked
+	 * @return descriptions of OptionGroups using the OptionChoice
+	 */
+	List<String> findUsageDescriptions(Long optionId);
 }

@@ -511,6 +511,10 @@ public class GroupController {
 
             updateFormFromViewModel();
 
+        } catch (IllegalStateException ex) {
+
+            viewModel.getValidationMessage().set(ex.getMessage());
+
         } catch (RuntimeException ex) {
 
             viewModel.getValidationMessage().set(

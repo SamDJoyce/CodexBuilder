@@ -1,8 +1,10 @@
 
 package codexbuilder.dao;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.hibernate.Hibernate;
 import org.hibernate.Session;
@@ -10,6 +12,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
 import codexbuilder.model.ModelDescription;
+import codexbuilder.model.UnitDescription;
 import codexbuilder.repository.ModelRepository;
 
 /**
@@ -178,5 +181,41 @@ public class ModelDAO implements ModelRepository {
         // Initialize OptionGroups.
         model.getOptions().size();
         model.getOptions().forEach(Hibernate::initialize);
+    }
+    
+    
+    /**
+     * Find all Units that reference a Model.
+     *
+     * @param modelId ID of the Model being checked
+     * @return descriptions of Units using the Model
+     */
+    @Override
+    public List<String> findUsageDescriptions(Long modelId) {
+
+        if (modelId == null) {
+            return List.of();
+        }
+
+        Set<String> usages = new LinkedHashSet<>();
+
+        try (Session session = sessionFactory.openSession()) {
+
+            List<UnitDescription> units = session.createQuery(
+                    "SELECT DISTINCT unit "
+                    + "FROM UnitDescription unit "
+                    + "JOIN unit.models model "
+                    + "WHERE model.id = :modelId",
+                    UnitDescription.class
+            )
+            .setParameter("modelId", modelId)
+            .getResultList();
+
+            for (UnitDescription unit : units) {
+                usages.add("Unit " + unit.getName());
+            }
+        }
+
+        return List.copyOf(usages);
     }
 }

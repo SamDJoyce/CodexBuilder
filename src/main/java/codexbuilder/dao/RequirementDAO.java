@@ -1,12 +1,16 @@
 package codexbuilder.dao;
 
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.hibernate.Hibernate;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
+import codexbuilder.model.options.OptionChoice;
+import codexbuilder.model.options.OptionGroup;
 import codexbuilder.model.requirements.AbstractRequirement;
 import codexbuilder.repository.RequirementRepository;
 
@@ -141,6 +145,69 @@ public class RequirementDAO implements RequirementRepository{
 //        if (model != null) {
 //            Hibernate.initialize(model);
 //        }
+    }
+    
+    /**
+     * Find all entities that reference a Requirement.
+     *
+     * @param requirementId ID of the Requirement being checked
+     * @return descriptions of entities using the Requirement
+     */
+    @Override
+    public List<String> findUsageDescriptions(Long requirementId) {
+
+        if (requirementId == null) {
+            return List.of();
+        }
+
+        Set<String> usages = new LinkedHashSet<>();
+
+        try (Session session = sessionFactory.openSession()) {
+
+            // Check OptionChoices
+            List<OptionChoice> choices =
+                    session.createQuery(
+                            "FROM OptionChoice",
+                            OptionChoice.class
+                    ).getResultList();
+
+            for (OptionChoice choice : choices) {
+
+                Hibernate.initialize(choice.getRequirements());
+
+                boolean isUsed = choice.getRequirements()
+                        .stream()
+                        .anyMatch(requirement ->
+                                requirementId.equals(requirement.getId()));
+
+                if (isUsed) {
+                    usages.add("Option Choice " + choice.getName());
+                }
+            }
+
+            // Check OptionGroups
+            List<OptionGroup> groups =
+                    session.createQuery(
+                            "FROM OptionGroup",
+                            OptionGroup.class
+                    ).getResultList();
+
+            for (OptionGroup group : groups) {
+
+                Hibernate.initialize(group.getRequirements());
+
+                boolean isUsed = group.getRequirements()
+                        .stream()
+                        .anyMatch(requirement ->
+                                requirementId.equals(requirement.getId()));
+
+                if (isUsed) {
+                    usages.add("Option Group " + group.getName());
+                }
+            }
+        }
+
+        return List.copyOf(usages);
     }
     
 }

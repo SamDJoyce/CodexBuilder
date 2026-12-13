@@ -1,5 +1,7 @@
 package codexbuilder.viewmodel;
 
+import java.util.List;
+
 import codexbuilder.model.ModelDescription;
 import codexbuilder.model.UnitType;
 import codexbuilder.model.WargearDescription;
@@ -174,24 +176,38 @@ public class EffectViewModel {
 	}
 	
 	public void deleteEffect() {
-		AbstractEffect effect = selectedEffect.get();
-		// Verify an effect is present
-		if (effect == null) {
-			return;
-		}
-		
-		effectRepo.delete(effect);
-		effects.removeIf(
-			existingEffect -> 
-				existingEffect
-					.getId()
-					.equals(effect.getId())
-		);
-		// Set selection to null
-		selectEffect(null);
-		
-		// Clear the validation message
-		validationMessage.set("");
+
+	    AbstractEffect effect = selectedEffect.get();
+
+	    // Verify an Effect is present
+	    if (effect == null) {
+	        return;
+	    }
+
+	    // Check whether this Effect is used by an Option Choice
+	    List<String> usages =
+	            effectRepo.findUsageDescriptions(effect.getId());
+
+	    if (!usages.isEmpty()) {
+	        throw new IllegalStateException(
+	                "Cannot delete. This Effect is used in: "
+	                + String.join(", ", usages) + "."
+	        );
+	    }
+
+	    // Delete the Effect
+	    effectRepo.delete(effect);
+
+	    effects.removeIf(
+	        existingEffect ->
+	            existingEffect.getId().equals(effect.getId())
+	    );
+
+	    // Set selection to null
+	    selectEffect(null);
+
+	    // Clear the validation message
+	    validationMessage.set("");
 	}
 	
 	/**

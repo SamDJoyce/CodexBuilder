@@ -14,4 +14,6 @@ public interface StatLineRepository {
 	
 	void delete(AbstractStatLine statLine);
 	
+	List<String> findUsageDescriptions(Long statLineId);
+	
 }

@@ -16,4 +16,6 @@ public interface RequirementRepository {
 	
 	void initializeWargear(AbstractRequirement req);
 	
+	List<String> findUsageDescriptions(Long requirementId);
+	
 }

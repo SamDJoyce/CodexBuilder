@@ -1,5 +1,7 @@
 package codexbuilder.viewmodel;
 
+import java.util.List;
+
 import codexbuilder.model.ModelDescription;
 import codexbuilder.model.UnitType;
 import codexbuilder.model.WargearDescription;
@@ -180,22 +182,33 @@ public class RequirementViewModel {
 	 * Requirement Repository
 	 */
 	public void deleteRequirement() {
-		AbstractRequirement req = selectedReq.get();
-		
-		if (req == null) {
-			return;
-		}
-		
-		reqRepo.delete(req);
-		
-		requirements.removeIf(
-				existingReq -> 
-					existingReq
-						.getId()
-						.equals(req.getId())
-		);
-		// Set selection to null
-		selectRequirement(null);
+
+	    AbstractRequirement req = selectedReq.get();
+
+	    if (req == null) {
+	        return;
+	    }
+
+	    // Check whether this Requirement is referenced elsewhere
+	    List<String> usages =
+	            reqRepo.findUsageDescriptions(req.getId());
+
+	    if (!usages.isEmpty()) {
+	        throw new IllegalStateException(
+	                "Cannot delete. This Requirement is used in: "
+	                + String.join(", ", usages) + "."
+	        );
+	    }
+
+	    reqRepo.delete(req);
+
+	    requirements.removeIf(
+	            existingReq ->
+	                    existingReq.getId().equals(req.getId())
+	    );
+
+	    // Set selection to null
+	    selectRequirement(null);
 	}
 	
 	/**

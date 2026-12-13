@@ -2,6 +2,7 @@
 package codexbuilder.viewmodel;
 
 import java.util.HashSet;
+import java.util.List;
 
 import codexbuilder.model.AbstractStatLine;
 import codexbuilder.model.ModelDescription;
@@ -9,7 +10,6 @@ import codexbuilder.model.UnitType;
 import codexbuilder.model.WargearDescription;
 import codexbuilder.model.options.OptionGroup;
 import codexbuilder.repository.ModelRepository;
-
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -220,6 +220,17 @@ public class ModelViewModel {
 
         if (model == null) {
             return false;
+        }
+
+        // Check whether this Model is referenced by any Units.
+        List<String> usages =
+                modelRepo.findUsageDescriptions(model.getId());
+
+        if (!usages.isEmpty()) {
+            throw new IllegalStateException(
+                    "Cannot delete. This Model is used in: "
+                    + String.join(", ", usages) + "."
+            );
         }
 
         modelRepo.delete(model);

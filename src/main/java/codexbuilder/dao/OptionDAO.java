@@ -1,7 +1,9 @@
 
 package codexbuilder.dao;
 
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.hibernate.Hibernate;
 import org.hibernate.Session;
@@ -9,6 +11,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
 import codexbuilder.model.options.OptionChoice;
+import codexbuilder.model.options.OptionGroup;
 import codexbuilder.repository.OptionRepository;
 
 /**
@@ -165,5 +168,40 @@ public class OptionDAO implements OptionRepository {
         // Initialize the associated entities.
         option.getRequirements().forEach(Hibernate::initialize);
         option.getEffects().forEach(Hibernate::initialize);
+    }
+    
+    /**
+     * Find all OptionGroups that reference an OptionChoice.
+     *
+     * @param optionId ID of the OptionChoice being checked
+     * @return descriptions of OptionGroups using the OptionChoice
+     */
+    @Override
+    public List<String> findUsageDescriptions(Long optionId) {
+
+        if (optionId == null) {
+            return List.of();
+        }
+
+        Set<String> usages = new LinkedHashSet<>();
+
+        try (Session session = sessionFactory.openSession()) {
+
+            List<OptionGroup> groups = session.createQuery(
+                    "SELECT DISTINCT optionGroup "
+                    + "FROM OptionGroup optionGroup "
+                    + "JOIN optionGroup.choices choice "
+                    + "WHERE choice.id = :optionId",
+                    OptionGroup.class
+            )
+            .setParameter("optionId", optionId)
+            .getResultList();
+
+            for (OptionGroup group : groups) {
+                usages.add("Option Group " + group.getName());
+            }
+        }
+
+        return List.copyOf(usages);
     }
 }

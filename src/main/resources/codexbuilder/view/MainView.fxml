@@ -16,78 +16,78 @@
     <TabPane VBox.vgrow="ALWAYS"
              tabClosingPolicy="UNAVAILABLE">
         <tabs>
-             	<!-- Wargear Tab -->
-	            <Tab text="Wargear">
-		            <content>
-				        <fx:include 
-				        	fx:id="wargearView" 
-				        	source="WargearView.fxml" 
-				        />
-	    			</content>
-    			</Tab>
-              	<!-- StatLines Tab -->
-              	<Tab text="StatLines">
-              		<content>
-              			<fx:include 
-              				fx:id="statLineView" 
-              				source="StatLineView.fxml"
-      					/>
-              		</content>
-              	</Tab>
-    			<!-- Models Tab -->
-				<Tab text="Models">
-				    <content>
-				        <fx:include
-				            fx:id="modelView"
-				            source="ModelView.fxml"
-				        />
-				    </content>
-				</Tab>
-				<!-- Units Tab -->
-				<Tab text="Units">
-				    <content>
-				        <fx:include
-				            fx:id="unitView"
-				            source="UnitView.fxml"
-				        />
-				    </content>
-				</Tab>
-	            <!-- Groups Tab -->
-				<Tab text="Option groups">
-				    <content>
-				        <fx:include
-				            fx:id="groupView"
-				            source="GroupView.fxml"
-				        />
-				    </content>
-				</Tab>
-				<!-- Options Tab -->
-				<Tab text="Options">
-				    <content>
-				        <fx:include
-				            fx:id="optionView"
-				            source="OptionView.fxml"
-				        />
-				    </content>
-				</Tab>
-	            <!-- Requirements Tab -->
-	            <Tab text="Requirements">
-	            	<content>
-	            		<fx:include
-	            			fx:id="requirementView"
-	            			source="RequirementView.fxml"
-	            		/>
-	            	</content>
-	            </Tab>
-	            <!-- Effects Tab -->
-	            <Tab text="Effects">
-	            	<content>
-	            		<fx:include
-	            			fx:id="effectView"
-	            			source="EffectView.fxml"
-	            		/>
-	            	</content>
+            <!-- Wargear Tab -->
+            <Tab text="Wargear">
+	            <content>
+			        <fx:include 
+			        	fx:id="wargearView" 
+			        	source="WargearView.fxml" 
+			        />
+    			</content>
+			</Tab>
+    		<!-- Units Tab -->
+			<Tab text="Units">
+			    <content>
+			        <fx:include
+			            fx:id="unitView"
+			            source="UnitView.fxml"
+			        />
+			    </content>
+			</Tab>
+			<!-- Models Tab -->
+			<Tab text="Models">
+			    <content>
+			        <fx:include
+			            fx:id="modelView"
+			            source="ModelView.fxml"
+			        />
+			    </content>
+			</Tab>
+			<!-- StatLines Tab -->
+          	<Tab text="StatLines">
+          		<content>
+          			<fx:include 
+          				fx:id="statLineView" 
+          				source="StatLineView.fxml"
+  					/>
+          		</content>
+          	</Tab>
+				            <!-- Groups Tab -->
+			<Tab text="Option groups">
+			    <content>
+			        <fx:include
+			            fx:id="groupView"
+			            source="GroupView.fxml"
+			        />
+			    </content>
+			</Tab>
+			<!-- Options Tab -->
+			<Tab text="Options">
+			    <content>
+			        <fx:include
+			            fx:id="optionView"
+			            source="OptionView.fxml"
+			        />
+			    </content>
+			</Tab>
+            <!-- Requirements Tab -->
+            <Tab text="Requirements">
+            	<content>
+            		<fx:include
+            			fx:id="requirementView"
+            			source="RequirementView.fxml"
+            		/>
+            	</content>
             </Tab>
+            <!-- Effects Tab -->
+            <Tab text="Effects">
+            	<content>
+            		<fx:include
+            			fx:id="effectView"
+            			source="EffectView.fxml"
+            		/>
+            	</content>
+        	</Tab>
      	 </tabs>
     </TabPane>
 </VBox>

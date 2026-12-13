@@ -419,6 +419,7 @@ public class OptionController {
         }
     }
 
+
     /**
      * Deletes the currently selected OptionChoice.
      */
@@ -430,6 +431,7 @@ public class OptionController {
         }
 
         try {
+
             viewModel.deleteOption();
 
             existingOptionListView
@@ -438,9 +440,15 @@ public class OptionController {
 
             updateFormFromViewModel();
 
+        } catch (IllegalStateException ex) {
+
+            viewModel.getValidationMessage().set(ex.getMessage());
+
         } catch (RuntimeException ex) {
+
             viewModel.getValidationMessage().set(
-                    "Unable to delete option: " + ex.getMessage());
+                    "Unable to delete option: " + ex.getMessage()
+            );
         }
     }
 }
