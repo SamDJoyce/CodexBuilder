@@ -145,6 +145,40 @@ public class EffectViewModel {
 			validationMessage.set("An Effect name is required");
 			return false;
 		}
+		// Validate ReplaceModelEffect parameters.
+		if ("replace_model".equals(type.get())) {
+
+		    if (oldModel.get() == null) {
+		        validationMessage.set(
+		                "Select the Model that will be replaced."
+		        );
+		        return false;
+		    }
+
+		    if (newModel.get() == null) {
+		        validationMessage.set(
+		                "Select the replacement Model."
+		        );
+		        return false;
+		    }
+
+		    if (oldModel.get().equals(newModel.get())) {
+		        validationMessage.set(
+		                "The replacement Model must be different "
+		                + "from the Model being replaced."
+		        );
+		        return false;
+		    }
+		}
+		// AddModelEffect requires exactly one Model.
+		if ("add_model".equals(type.get()) 
+		&&  model.get() == null
+		) {
+		    validationMessage.set(
+		            "Select a Model for the Add Model Effect."
+		    );
+		    return false;
+		}
 		// Save the Effect to the Repository
 		AbstractEffect effect = selectedEffect.get();
 		applyFields(effect);

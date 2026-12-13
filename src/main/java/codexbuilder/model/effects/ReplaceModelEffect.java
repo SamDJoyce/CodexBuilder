@@ -6,7 +6,9 @@ import codexbuilder.model.WargearDescription;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Transient;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 @DiscriminatorValue("replace_model")
@@ -17,10 +19,12 @@ public class ReplaceModelEffect extends AbstractEffect{
 	@Column(nullable = false)
 	private String name;
 	
-	@Transient
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "new_model_id")
 	private ModelDescription newModel;
-	
-	@Transient
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "old_model_id")
 	private ModelDescription oldModel;
 	
 	// Constructor

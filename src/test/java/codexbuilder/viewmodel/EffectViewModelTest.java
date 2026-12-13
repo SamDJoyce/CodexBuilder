@@ -19,6 +19,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -27,12 +28,19 @@ import codexbuilder.model.ModelDescription;
 import codexbuilder.model.UnitType;
 import codexbuilder.model.WargearDescription;
 import codexbuilder.model.effects.AbstractEffect;
+import codexbuilder.model.effects.AddModelEffect;
 
 @ExtendWith(MockitoExtension.class)
 class EffectViewModelTest {
 
     @Mock
     private EffectDAO effectRepo;
+    
+    @Mock
+    private ModelDescription terminator;
+    
+    @Mock
+    private ModelDescription marine;
 
     private EffectViewModel viewModel;
 
@@ -388,5 +396,122 @@ class EffectViewModelTest {
         assertTrue(viewModel.getEffects().isEmpty());
         assertNull(viewModel.getSelectedEffect().get());
     }
+    
+    @Test
+    void saveEffect_AddModelEffectWithoutModel_ReturnsFalse() {
 
+        // Arrange
+        viewModel.newEffect("add_model");
+        viewModel.getName().set("Add Terminator");
+        viewModel.getModel().set(null);
+
+        // Act
+        boolean result = viewModel.saveEffect();
+
+        // Assert
+        assertFalse(result);
+        assertEquals(
+                "Select a Model for the Add Model Effect.",
+                viewModel.getValidationMessage().get()
+        );
+
+        verify(effectRepo, never()).save(any());
+    }
+    
+    @Test
+    void saveEffect_AddModelEffectWithModel_SavesSelectedModel() {
+
+        // Arrange
+        viewModel.newEffect("add_model");
+        viewModel.getName().set("Add Terminator");
+        viewModel.getModel().set(terminator);
+
+        when(effectRepo.save(any(AbstractEffect.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        // Act
+        boolean result = viewModel.saveEffect();
+
+        // Assert
+        assertTrue(result);
+
+        ArgumentCaptor<AbstractEffect> captor =
+                ArgumentCaptor.forClass(AbstractEffect.class);
+
+        verify(effectRepo).save(captor.capture());
+
+        AddModelEffect savedEffect =
+                (AddModelEffect) captor.getValue();
+
+        assertSame(terminator, savedEffect.getModel());
+    }
+    @Test
+    void saveEffect_ReplaceModelWithoutOldModel_ReturnsFalse() {
+
+        // Arrange
+        viewModel.newEffect("replace_model");
+        viewModel.getName().set("Replace Marine");
+        viewModel.getOldModel().set(null);
+        viewModel.getNewModel().set(terminator);
+
+        // Act
+        boolean result = viewModel.saveEffect();
+
+        // Assert
+        assertFalse(result);
+
+        assertEquals(
+                "Select the Model that will be replaced.",
+                viewModel.getValidationMessage().get()
+        );
+
+        verify(effectRepo, never()).save(any());
+    }
+    
+    @Test
+    void saveEffect_ReplaceModelWithoutNewModel_ReturnsFalse() {
+
+        // Arrange
+        viewModel.newEffect("replace_model");
+        viewModel.getName().set("Replace Marine");
+        viewModel.getOldModel().set(marine);
+        viewModel.getNewModel().set(null);
+
+        // Act
+        boolean result = viewModel.saveEffect();
+
+        // Assert
+        assertFalse(result);
+
+        assertEquals(
+                "Select the replacement Model.",
+                viewModel.getValidationMessage().get()
+        );
+
+        verify(effectRepo, never()).save(any());
+    }
+    
+    @Test
+    void saveEffect_ReplaceModelWithSameModel_ReturnsFalse() {
+
+        // Arrange
+        viewModel.newEffect("replace_model");
+        viewModel.getName().set("Replace Marine");
+        viewModel.getOldModel().set(marine);
+        viewModel.getNewModel().set(marine);
+
+        // Act
+        boolean result = viewModel.saveEffect();
+
+        // Assert
+        assertFalse(result);
+
+        assertEquals(
+                "The replacement Model must be different "
+                + "from the Model being replaced.",
+                viewModel.getValidationMessage().get()
+        );
+
+        verify(effectRepo, never()).save(any());
+    }
 }

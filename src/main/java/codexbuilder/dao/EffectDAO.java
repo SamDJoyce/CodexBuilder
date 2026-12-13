@@ -118,26 +118,37 @@ public class EffectDAO implements EffectRepository{
     
     // Initialize Dependencies
 	@Override
-    public void initializeWargear(AbstractEffect effect) {
+	public void initializeWargear(AbstractEffect effect) {
 
-        if (effect == null) {
-            return;
-        }
+	    if (effect == null) {
+	        return;
+	    }
 
-        if (effect.getGear() != null) {
-            Hibernate.initialize(effect.getGear());
-        }
+	    if (effect.getGear() != null) {
+	        Hibernate.initialize(effect.getGear());
+	    }
 
-        if (effect.getAdd() != null) {
-            Hibernate.initialize(effect.getAdd());
-        }
-        
-        if (effect.getRemove() != null) {
-        	Hibernate.initialize(effect.getRemove());
-        }
+	    if (effect.getAdd() != null) {
+	        Hibernate.initialize(effect.getAdd());
+	    }
 
+	    if (effect.getRemove() != null) {
+	        Hibernate.initialize(effect.getRemove());
+	    }
 
-    }
+	    // Initialize Model associations.
+	    if (effect.getModel() != null) {
+	        Hibernate.initialize(effect.getModel());
+	    }
+
+	    if (effect.getNewModel() != null) {
+	        Hibernate.initialize(effect.getNewModel());
+	    }
+
+	    if (effect.getOldModel() != null) {
+	        Hibernate.initialize(effect.getOldModel());
+	    }
+	}
     
 	/**
 	 * Finds the Option Choices that reference an Effect.

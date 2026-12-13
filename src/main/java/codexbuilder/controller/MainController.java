@@ -222,11 +222,27 @@ public class MainController {
         );
 
         // Connect the ViewModel to the Model controller.
-        // This also loads the existing Models.
         modelViewController.setViewModel(modelViewModel);
 
-        // Refresh Requirement reference data now that Models are loaded.
+        // Refresh Requirement and Effect reference data.
         requirementViewController.setReferenceData(
+                wargearViewModel.getWargearItems(),
+                modelViewModel.getModels()
+        );
+
+        effectViewController.setReferenceData(
+                wargearViewModel.getWargearItems(),
+                modelViewModel.getModels()
+        );
+        
+        // Refresh Requirement reference data.
+        requirementViewController.setReferenceData(
+                wargearViewModel.getWargearItems(),
+                modelViewModel.getModels()
+        );
+
+        // Refresh Effect reference data.
+        effectViewController.setReferenceData(
                 wargearViewModel.getWargearItems(),
                 modelViewModel.getModels()
         );
