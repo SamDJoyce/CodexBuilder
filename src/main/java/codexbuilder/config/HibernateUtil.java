@@ -1,5 +1,10 @@
 package codexbuilder.config;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -79,6 +84,11 @@ public class HibernateUtil {
                 .addAnnotatedClass(ModelDescription.class)
                 .addAnnotatedClass(UnitDescription.class)
                 
+                .setProperty(
+                	    "hibernate.connection.url",
+                	    getDatabaseUrl()
+                	)
+                
                 .buildSessionFactory();
 
         } catch (Throwable ex) {
@@ -96,5 +106,35 @@ public class HibernateUtil {
 
     public static void shutdown() {
         getSessionFactory().close();
+    }
+    
+    private static String getDatabaseUrl() throws IOException {
+
+        String localAppData = System.getenv("LOCALAPPDATA");
+
+        Path dataDirectory;
+
+        if (localAppData != null) {
+            dataDirectory = Paths.get(
+                localAppData,
+                "CodexBuilder",
+                "data"
+            );
+        } else {
+            dataDirectory = Paths.get(
+                System.getProperty("user.home"),
+                ".codexbuilder",
+                "data"
+            );
+        }
+
+        Files.createDirectories(dataDirectory);
+
+        Path databasePath = dataDirectory.resolve("codexbuilder");
+
+        return "jdbc:h2:file:" +
+                databasePath.toAbsolutePath()
+                    .toString()
+                    .replace("\\", "/");
     }
 }
