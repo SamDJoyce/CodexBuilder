@@ -180,7 +180,19 @@ public class ModelDAO implements ModelRepository {
 
         // Initialize OptionGroups.
         model.getOptions().size();
-        model.getOptions().forEach(Hibernate::initialize);
+        // Initialize OptionGroups and their associations.
+        model.getOptions().size();
+
+        model.getOptions().forEach(optionGroup -> {
+
+            Hibernate.initialize(optionGroup);
+
+            // Initialize OptionChoices.
+            optionGroup.getChoices().size();
+
+            // Initialize Requirements.
+            optionGroup.getRequirements().size();
+        });
     }
     
     
