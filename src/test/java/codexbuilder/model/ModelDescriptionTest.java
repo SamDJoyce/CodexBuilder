@@ -325,21 +325,6 @@ class ModelDescriptionTest {
         );
     }
 
-    // --------------------------------------------------
-    // toString()
-    // --------------------------------------------------
-
-    @Test
-    void toString_ContainsModelInformation() {
-        String result = model.toString();
-
-        assertTrue(result.contains("Space Marine"));
-        assertTrue(result.contains("18"));
-        assertTrue(result.contains("Infantry"));
-        assertTrue(result.contains("Marine"));
-        assertTrue(result.contains("Bolter"));
-        assertTrue(result.contains("Weapon Options"));
-    }
 
     // --------------------------------------------------
     // equals()

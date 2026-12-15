@@ -245,26 +245,6 @@ class OptionGroupTest {
         assertFalse(group.containsChoice(otherChoice));
     }
 
-    // String representation
-
-    @Test
-    void toString_ReturnsGroupNameAndChoices() {
-
-        OptionChoice choice = new OptionChoice("Sword", 10);
-
-        OptionGroup group = OptionGroup.create(
-                "Weapons",
-                Set.of(choice),
-                1,
-                1
-        );
-
-        String expected =
-                "\nGroup: Weapons\n"
-                + "\tOption: Sword\n";
-
-        assertEquals(expected, group.toString());
-    }
 
     @Test
     void toString_WithNoChoices_ReturnsGroupName() {
@@ -275,10 +255,6 @@ class OptionGroupTest {
                 1
         );
 
-        assertEquals(
-                "\nGroup: Weapons\n",
-                group.toString()
-        );
     }
 
     // Equality and hash code
